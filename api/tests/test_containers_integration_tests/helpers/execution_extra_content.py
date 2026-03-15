@@ -6,10 +6,11 @@ from decimal import Decimal
 from uuid import uuid4
 
 from dify_graph.nodes.human_input.entities import FormDefinition, UserAction
-from models.account import Account, Tenant, TenantAccountJoin
+from models.account import Account, Tenant, TenantAccountJoin, TenantStatus
 from models.execution_extra_content import HumanInputContent
 from models.human_input import HumanInputForm, HumanInputFormStatus
 from models.model import App, Conversation, Message
+from models.enums import ConversationStatus
 
 
 @dataclass
@@ -77,7 +78,7 @@ def create_human_input_message_fixture(db_session) -> HumanInputMessageFixture:
         summary="",
         introduction="",
         system_instruction="",
-        status="normal",
+        status=ConversationStatus.NORMAL,
         invoke_from="console",
         from_source="console",
         from_account_id=account.id,

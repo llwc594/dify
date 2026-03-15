@@ -9,13 +9,14 @@ import pytest
 from sqlalchemy import select
 
 from core.app.entities.app_invoke_entities import InvokeFrom
-from models.account import Account, Tenant, TenantAccountJoin
+from models.account import Account, Tenant, TenantAccountJoin, TenantStatus
 from models.model import App, Conversation, EndUser, Message, MessageAnnotation
 from services.annotation_service import AppAnnotationService
 from services.conversation_service import ConversationService
 from services.errors.conversation import ConversationNotExistsError
 from services.errors.message import FirstMessageNotExistsError, MessageNotExistsError
 from services.message_service import MessageService
+from models.enums import ConversationStatus
 
 
 class ConversationServiceIntegrationTestDataFactory:
@@ -105,7 +106,7 @@ class ConversationServiceIntegrationTestDataFactory:
             introduction="",
             system_instruction="",
             system_instruction_tokens=0,
-            status="normal",
+            status=ConversationStatus.NORMAL,
             invoke_from=invoke_from.value,
             from_source="api" if isinstance(user, EndUser) else "console",
             from_end_user_id=user.id if isinstance(user, EndUser) else None,
@@ -152,7 +153,7 @@ class ConversationServiceIntegrationTestDataFactory:
             provider_response_latency=0,
             total_price=Decimal(0),
             currency="USD",
-            status="normal",
+            status=TenantStatus.NORMAL,
             invoke_from=InvokeFrom.WEB_APP.value,
             from_source="api" if isinstance(user, EndUser) else "console",
             from_end_user_id=user.id if isinstance(user, EndUser) else None,

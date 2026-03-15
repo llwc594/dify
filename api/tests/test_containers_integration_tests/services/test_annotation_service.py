@@ -10,6 +10,8 @@ from models.model import MessageAnnotation
 from services.annotation_service import AppAnnotationService
 from services.app_service import AppService
 from tests.test_containers_integration_tests.helpers import generate_valid_password
+from models.account import TenantStatus
+from models.enums import ConversationStatus
 
 
 class TestAnnotationService:
@@ -135,7 +137,7 @@ class TestAnnotationService:
             introduction="",
             system_instruction="",
             system_instruction_tokens=0,
-            status="normal",
+            status=ConversationStatus.NORMAL,
             invoke_from="console",
             from_source="console",
             from_end_user_id=None,

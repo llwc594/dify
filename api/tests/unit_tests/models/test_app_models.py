@@ -17,6 +17,8 @@ from uuid import uuid4
 import pytest
 
 from models.model import (
+from models.account import TenantStatus
+from models.enums import ConversationStatus
     App,
     AppAnnotationHitHistory,
     AppAnnotationSetting,
@@ -323,7 +325,7 @@ class TestConversationModel:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=from_end_user_id,
         )
@@ -344,7 +346,7 @@ class TestConversationModel:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
         )
@@ -363,7 +365,7 @@ class TestConversationModel:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
         )
@@ -382,7 +384,7 @@ class TestConversationModel:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
             summary="Test summary",
@@ -401,7 +403,7 @@ class TestConversationModel:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
             summary=None,
@@ -424,7 +426,7 @@ class TestConversationModel:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
             override_model_configs='{"model": "gpt-4"}',
@@ -445,7 +447,7 @@ class TestConversationModel:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=from_end_user_id,
             dialogue_count=5,
@@ -628,7 +630,7 @@ class TestMessageModel:
             total_price=Decimal("0.0003"),
             currency="USD",
             from_source="api",
-            status="normal",
+            status=ConversationStatus.NORMAL,
         )
         message.id = str(uuid4())
         message._inputs = {"query": "test"}
@@ -987,7 +989,7 @@ class TestModelIntegration:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid4()),
         )
@@ -1157,7 +1159,7 @@ class TestConversationStatusCount:
             app_id=str(uuid4()),
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = str(uuid4())
@@ -1182,7 +1184,7 @@ class TestConversationStatusCount:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = conversation_id
@@ -1214,7 +1216,7 @@ class TestConversationStatusCount:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = conversation_id
@@ -1306,7 +1308,7 @@ class TestConversationStatusCount:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = conversation_id
@@ -1360,7 +1362,7 @@ class TestConversationStatusCount:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = conversation_id
@@ -1417,7 +1419,7 @@ class TestConversationStatusCount:
             app_id=app_id,
             mode=AppMode.CHAT,
             name="Test Conversation",
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
         )
         conversation.id = conversation_id
