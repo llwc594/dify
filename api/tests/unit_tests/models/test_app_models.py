@@ -16,9 +16,8 @@ from uuid import uuid4
 
 import pytest
 
-from models.model import (
-from models.account import TenantStatus
 from models.enums import ConversationStatus
+from models.model import (
     App,
     AppAnnotationHitHistory,
     AppAnnotationSetting,
