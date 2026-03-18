@@ -1,4 +1,9 @@
 {
+  ".storybook/preview.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "__tests__/check-i18n.test.ts": {
     "regexp/no-unused-capturing-group": {
       "count": 1
@@ -30,11 +35,6 @@
   "__tests__/goto-anything/command-selector.test.tsx": {
     "ts/no-explicit-any": {
       "count": 2
-    }
-  },
-  "__tests__/goto-anything/slash-command-modes.test.tsx": {
-    "ts/no-explicit-any": {
-      "count": 3
     }
   },
   "__tests__/i18n-upload-features.test.ts": {
@@ -81,9 +81,19 @@
       "count": 1
     }
   },
+  "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/card-view.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/chart-view.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
+    }
+  },
+  "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/long-time-range-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/time-range-picker/date-picker.tsx": {
@@ -92,6 +102,9 @@
     }
   },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/time-range-picker/range-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -107,17 +120,31 @@
       "count": 3
     }
   },
+  "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/tracing/config-button.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/tracing/config-popup.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/tracing/panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/(commonLayout)/app/(appDetailLayout)/[appId]/overview/tracing/provider-config-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -162,6 +189,9 @@
     }
   },
   "app/(shareLayout)/webapp-reset-password/check-code/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -175,31 +205,56 @@
     }
   },
   "app/(shareLayout)/webapp-reset-password/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/(shareLayout)/webapp-reset-password/set-password/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
   "app/(shareLayout)/webapp-signin/check-code/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
+  "app/(shareLayout)/webapp-signin/components/external-member-sso-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/(shareLayout)/webapp-signin/components/mail-and-code-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/(shareLayout)/webapp-signin/components/mail-and-password-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
     "ts/no-explicit-any": {
       "count": 2
+    }
+  },
+  "app/(shareLayout)/webapp-signin/components/sso-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/(shareLayout)/webapp-signin/layout.tsx": {
@@ -218,11 +273,17 @@
     }
   },
   "app/account/(commonLayout)/account-page/AvatarWithEdit.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/account/(commonLayout)/account-page/email-change-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 21
     },
@@ -231,6 +292,9 @@
     }
   },
   "app/account/(commonLayout)/account-page/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 14
     },
@@ -252,6 +316,9 @@
     }
   },
   "app/account/(commonLayout)/delete-account/components/feed-back.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -264,71 +331,63 @@
       "count": 3
     }
   },
+  "app/account/(commonLayout)/delete-account/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/account/(commonLayout)/header.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/account/oauth/authorize/layout.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/account/oauth/authorize/page.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 4
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
-  "app/components/app-sidebar/app-info.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
-    },
-    "ts/no-explicit-any": {
+  "app/components/app-sidebar/app-info/app-operations.tsx": {
+    "no-restricted-imports": {
       "count": 1
-    }
-  },
-  "app/components/app-sidebar/app-operations.tsx": {
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
+    }
+  },
+  "app/components/app-sidebar/app-info/use-app-info-actions.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app-sidebar/app-sidebar-dropdown.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/app-sidebar/basic.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
-  "app/components/app-sidebar/dataset-info/dropdown.tsx": {
-    "ts/no-explicit-any": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
-  "app/components/app-sidebar/dataset-info/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+  "app/components/app-sidebar/basic.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
-  "app/components/app-sidebar/dataset-info/menu-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/app-sidebar/dataset-info/dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
+    "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/app-sidebar/dataset-sidebar-dropdown.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app-sidebar/index.tsx": {
@@ -336,31 +395,8 @@
       "count": 1
     }
   },
-  "app/components/app-sidebar/navLink.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "app/components/app-sidebar/navLink.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
-  "app/components/app-sidebar/sidebar-animation-issues.spec.tsx": {
-    "no-console": {
-      "count": 26
-    }
-  },
-  "app/components/app-sidebar/text-squeeze-fix-verification.spec.tsx": {
-    "no-console": {
-      "count": 51
-    },
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/app-sidebar/toggle-button.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -373,7 +409,15 @@
     }
   },
   "app/components/app/annotation/add-annotation-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/app/annotation/batch-action.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -388,11 +432,17 @@
     }
   },
   "app/components/app/annotation/batch-add-annotation-modal/csv-uploader.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/app/annotation/batch-add-annotation-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -404,6 +454,11 @@
     },
     "ts/no-explicit-any": {
       "count": 2
+    }
+  },
+  "app/components/app/annotation/clear-all-annotations-confirm-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app/annotation/edit-annotation-modal/edit-item/index.tsx": {
@@ -423,6 +478,9 @@
     }
   },
   "app/components/app/annotation/edit-annotation-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -438,6 +496,9 @@
     }
   },
   "app/components/app/annotation/header-opts/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react/no-nested-component-definitions": {
       "count": 1
     },
@@ -454,11 +515,11 @@
     }
   },
   "app/components/app/annotation/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+    "no-restricted-imports": {
       "count": 1
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 5
@@ -469,12 +530,20 @@
       "count": 2
     }
   },
+  "app/components/app/annotation/remove-annotation-confirm-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/app/annotation/view-annotation-modal/hit-history-no-data.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/app/annotation/view-annotation-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 5
     },
@@ -491,34 +560,48 @@
     }
   },
   "app/components/app/app-access-control/add-member-or-group-pop.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
   },
   "app/components/app/app-access-control/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
   "app/components/app/app-access-control/specific-groups-or-members.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
   },
   "app/components/app/app-publisher/features-wrapper.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 4
     }
   },
   "app/components/app/app-publisher/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 7
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
+    "no-restricted-imports": {
+      "count": 3
     },
     "ts/no-explicit-any": {
-      "count": 6
+      "count": 5
+    }
+  },
+  "app/components/app/app-publisher/publish-with-multiple-model.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app/app-publisher/suggested-action.tsx": {
@@ -527,6 +610,9 @@
     }
   },
   "app/components/app/app-publisher/version-info-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -542,6 +628,9 @@
     }
   },
   "app/components/app/configuration/config-prompt/advanced-prompt-input.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
@@ -552,6 +641,9 @@
     }
   },
   "app/components/app/configuration/config-prompt/conversation-history/edit-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -567,6 +659,9 @@
     }
   },
   "app/components/app/configuration/config-prompt/simple-prompt-input.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -574,17 +669,20 @@
       "count": 3
     }
   },
-  "app/components/app/configuration/config-var/config-modal/field.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
   "app/components/app/configuration/config-var/config-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
     "ts/no-explicit-any": {
       "count": 6
+    }
+  },
+  "app/components/app/configuration/config-var/config-modal/type-select.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app/configuration/config-var/config-select/index.tsx": {
@@ -593,6 +691,11 @@
     },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
+    }
+  },
+  "app/components/app/configuration/config-var/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
     }
   },
   "app/components/app/configuration/config-var/input-type-icon.tsx": {
@@ -609,6 +712,9 @@
     }
   },
   "app/components/app/configuration/config-var/select-var-type.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -627,6 +733,9 @@
     }
   },
   "app/components/app/configuration/config-vision/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -635,7 +744,15 @@
     }
   },
   "app/components/app/configuration/config-vision/param-config-content.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
+      "count": 1
+    }
+  },
+  "app/components/app/configuration/config-vision/param-config.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -652,12 +769,20 @@
       "count": 1
     }
   },
+  "app/components/app/configuration/config/agent/agent-setting/item-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/app/configuration/config/agent/agent-tools/index.spec.tsx": {
     "ts/no-explicit-any": {
       "count": 5
     }
   },
   "app/components/app/configuration/config/agent/agent-tools/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -688,11 +813,17 @@
     }
   },
   "app/components/app/configuration/config/agent/prompt-editor.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/app/configuration/config/assistant-type-picker/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 3
     },
@@ -701,6 +832,9 @@
     }
   },
   "app/components/app/configuration/config/automatic/get-automatic-res.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
@@ -737,7 +871,15 @@
       "count": 1
     }
   },
+  "app/components/app/configuration/config/automatic/result.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/app/configuration/config/automatic/version-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -746,6 +888,9 @@
     }
   },
   "app/components/app/configuration/config/code-generator/get-code-generator-res.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
@@ -765,6 +910,9 @@
     }
   },
   "app/components/app/configuration/config/config-audio.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -775,6 +923,9 @@
     }
   },
   "app/components/app/configuration/config/config-document.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -789,22 +940,23 @@
       "count": 1
     }
   },
-  "app/components/app/configuration/dataset-config/card-item/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/app/configuration/dataset-config/card-item/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/app/configuration/dataset-config/context-var/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/app/configuration/dataset-config/context-var/var-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 4
     }
@@ -820,11 +972,14 @@
     }
   },
   "app/components/app/configuration/dataset-config/params-config/config-content.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 9
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/app/configuration/dataset-config/params-config/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
@@ -840,14 +995,14 @@
     }
   },
   "app/components/app/configuration/dataset-config/select-dataset/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 2
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app/configuration/dataset-config/settings-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -867,6 +1022,9 @@
     }
   },
   "app/components/app/configuration/debug/chat-user-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -876,9 +1034,9 @@
       "count": 6
     }
   },
-  "app/components/app/configuration/debug/debug-with-multiple-model/context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
+  "app/components/app/configuration/debug/debug-with-multiple-model/debug-item.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/app/configuration/debug/debug-with-multiple-model/index.spec.tsx": {
@@ -889,6 +1047,11 @@
   "app/components/app/configuration/debug/debug-with-multiple-model/index.tsx": {
     "ts/no-explicit-any": {
       "count": 2
+    }
+  },
+  "app/components/app/configuration/debug/debug-with-multiple-model/model-parameter-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/app/configuration/debug/debug-with-multiple-model/text-generation-item.tsx": {
@@ -915,6 +1078,9 @@
     }
   },
   "app/components/app/configuration/debug/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -931,6 +1097,9 @@
     }
   },
   "app/components/app/configuration/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -953,6 +1122,9 @@
     }
   },
   "app/components/app/configuration/prompt-value-panel/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -963,6 +1135,9 @@
     }
   },
   "app/components/app/configuration/tools/external-data-tool-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     },
@@ -971,8 +1146,8 @@
     }
   },
   "app/components/app/configuration/tools/index.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/app/create-app-dialog/app-card/index.spec.tsx": {
@@ -994,6 +1169,9 @@
     }
   },
   "app/components/app/create-app-dialog/app-list/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     }
@@ -1007,22 +1185,28 @@
     }
   },
   "app/components/app/create-app-modal/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+    "no-restricted-imports": {
       "count": 1
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 11
+    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/app/create-from-dsl-modal/dsl-confirm-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/app/create-from-dsl-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -1034,11 +1218,17 @@
     }
   },
   "app/components/app/create-from-dsl-modal/uploader.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/app/duplicate-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -1062,6 +1252,9 @@
     }
   },
   "app/components/app/log/list.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 6
     },
@@ -1076,6 +1269,9 @@
     }
   },
   "app/components/app/log/model-info.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -1099,6 +1295,9 @@
     }
   },
   "app/components/app/overview/app-card.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     },
@@ -1118,11 +1317,17 @@
     }
   },
   "app/components/app/overview/customize/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/app/overview/embedded/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -1134,14 +1339,14 @@
     }
   },
   "app/components/app/overview/settings/index.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     },
     "regexp/no-unused-capturing-group": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 21
     }
   },
   "app/components/app/overview/trigger-card.tsx": {
@@ -1153,11 +1358,17 @@
     }
   },
   "app/components/app/switch-app-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
   },
   "app/components/app/text-generate/item/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     },
@@ -1183,6 +1394,9 @@
     }
   },
   "app/components/app/text-generate/saved-items/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -1196,11 +1410,17 @@
     }
   },
   "app/components/app/type-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/app/workflow-log/detail.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -1236,23 +1456,18 @@
       "count": 1
     }
   },
-  "app/components/apps/app-card.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 22
-    }
-  },
   "app/components/apps/app-card.tsx": {
+    "no-restricted-imports": {
+      "count": 5
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
     "react/no-nested-component-definitions": {
       "count": 1
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
-    },
     "ts/no-explicit-any": {
-      "count": 4
+      "count": 2
     }
   },
   "app/components/apps/empty.tsx": {
@@ -1263,21 +1478,6 @@
   "app/components/apps/footer.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
-    }
-  },
-  "app/components/apps/list.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 5
-    }
-  },
-  "app/components/apps/list.tsx": {
-    "unused-imports/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "app/components/apps/new-app-card.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 4
     }
   },
   "app/components/apps/new-app-card.tsx": {
@@ -1291,12 +1491,18 @@
     }
   },
   "app/components/base/agent-log-modal/detail.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/base/agent-log-modal/index.stories.tsx": {
     "no-console": {
+      "count": 1
+    },
+    "no-restricted-imports": {
       "count": 1
     },
     "ts/no-explicit-any": {
@@ -1316,14 +1522,6 @@
   "app/components/base/agent-log-modal/tool-call.tsx": {
     "ts/no-explicit-any": {
       "count": 2
-    }
-  },
-  "app/components/base/alert.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
     }
   },
   "app/components/base/amplitude/AmplitudeProvider.tsx": {
@@ -1352,6 +1550,9 @@
     }
   },
   "app/components/base/audio-btn/audio.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "node/prefer-global/buffer": {
       "count": 1
     },
@@ -1359,8 +1560,13 @@
       "count": 3
     }
   },
+  "app/components/base/audio-btn/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/audio-gallery/AudioPlayer.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     },
     "ts/no-explicit-any": {
@@ -1377,11 +1583,6 @@
   },
   "app/components/base/auto-height-textarea/index.tsx": {
     "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
-    }
-  },
-  "app/components/base/avatar/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
   },
@@ -1402,12 +1603,6 @@
     },
     "react/no-nested-component-definitions": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
     }
   },
   "app/components/base/button/add-button.stories.tsx": {
@@ -1425,6 +1620,11 @@
       "count": 1
     }
   },
+  "app/components/base/button/sync-button.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/carousel/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
@@ -1438,29 +1638,24 @@
       "count": 7
     }
   },
-  "app/components/base/chat/chat-with-history/context.tsx": {
+  "app/components/base/chat/chat-with-history/context.ts": {
     "ts/no-explicit-any": {
       "count": 7
     }
   },
   "app/components/base/chat/chat-with-history/header-in-mobile.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
-  "app/components/base/chat/chat-with-history/header/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     },
     "ts/no-explicit-any": {
       "count": 2
     }
   },
-  "app/components/base/chat/chat-with-history/header/mobile-operation-dropdown.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/base/chat/chat-with-history/header/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
+    "ts/no-explicit-any": {
       "count": 2
     }
   },
@@ -1473,6 +1668,9 @@
     }
   },
   "app/components/base/chat/chat-with-history/hooks.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
@@ -1486,6 +1684,9 @@
     }
   },
   "app/components/base/chat/chat-with-history/inputs-form/content.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -1504,6 +1705,9 @@
     }
   },
   "app/components/base/chat/chat-with-history/sidebar/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -1526,32 +1730,17 @@
       "count": 3
     }
   },
+  "app/components/base/chat/chat-with-history/sidebar/rename-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/chat/chat/answer/agent-content.tsx": {
     "style/multiline-ternary": {
       "count": 2
     },
     "ts/no-explicit-any": {
       "count": 1
-    }
-  },
-  "app/components/base/chat/chat/answer/human-input-content/content-wrapper.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/answer/human-input-content/executed-action.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/base/chat/chat/answer/human-input-content/expiration-time.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/answer/human-input-content/tips.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
     }
   },
   "app/components/base/chat/chat/answer/human-input-content/utils.ts": {
@@ -1563,26 +1752,13 @@
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
-  "app/components/base/chat/chat/answer/more.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/base/chat/chat/answer/operation.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/answer/suggested-questions.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
+    "no-restricted-imports": {
+      "count": 3
     }
   },
   "app/components/base/chat/chat/answer/tool-detail.tsx": {
@@ -1593,56 +1769,33 @@
   "app/components/base/chat/chat/answer/workflow-process.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/base/chat/chat/chat-input-area/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 3
     }
   },
   "app/components/base/chat/chat/check-input-forms-hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/base/chat/chat/citation/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 3
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/citation/popup.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/base/chat/chat/citation/progress-tooltip.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/citation/tooltip.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/chat/context.tsx": {
-    "react-refresh/only-export-components": {
       "count": 1
     }
   },
   "app/components/base/chat/chat/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -1656,11 +1809,6 @@
     },
     "ts/no-explicit-any": {
       "count": 3
-    }
-  },
-  "app/components/base/chat/chat/question.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/base/chat/chat/try-to-ask.tsx": {
@@ -1679,24 +1827,24 @@
     }
   },
   "app/components/base/chat/embedded-chatbot/chat-wrapper.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
     "ts/no-explicit-any": {
       "count": 7
     }
   },
-  "app/components/base/chat/embedded-chatbot/context.tsx": {
+  "app/components/base/chat/embedded-chatbot/context.ts": {
     "ts/no-explicit-any": {
       "count": 7
     }
   },
   "app/components/base/chat/embedded-chatbot/header/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/base/chat/embedded-chatbot/hooks.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     }
@@ -1707,31 +1855,16 @@
     }
   },
   "app/components/base/chat/embedded-chatbot/inputs-form/content.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 3
     }
   },
-  "app/components/base/chat/embedded-chatbot/inputs-form/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/chat/embedded-chatbot/inputs-form/view-form-dropdown.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/base/chat/utils.ts": {
     "ts/no-explicit-any": {
       "count": 10
-    }
-  },
-  "app/components/base/checkbox-list/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
     }
   },
   "app/components/base/checkbox/index.stories.tsx": {
@@ -1771,6 +1904,11 @@
       "count": 1
     }
   },
+  "app/components/base/copy-feedback/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/corner-label/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
@@ -1804,9 +1942,6 @@
   "app/components/base/date-and-time-picker/date-picker/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/base/date-and-time-picker/time-picker/header.tsx": {
@@ -1817,9 +1952,6 @@
   "app/components/base/date-and-time-picker/time-picker/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/base/date-and-time-picker/time-picker/options.tsx": {
@@ -1847,14 +1979,6 @@
       "count": 1
     }
   },
-  "app/components/base/divider/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
-    }
-  },
   "app/components/base/drawer-plus/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
@@ -1863,9 +1987,11 @@
   "app/components/base/emoji-picker/Inner.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    }
+  },
+  "app/components/base/emoji-picker/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/base/encrypted-bottom/index.tsx": {
@@ -1886,34 +2012,28 @@
       "count": 1
     }
   },
-  "app/components/base/features/new-feature-panel/annotation-reply/config-param-modal.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/features/new-feature-panel/annotation-reply/config-param.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/base/features/new-feature-panel/annotation-reply/annotation-ctrl-button.tsx": {
+    "no-restricted-imports": {
       "count": 2
     }
   },
+  "app/components/base/features/new-feature-panel/annotation-reply/config-param-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "app/components/base/features/new-feature-panel/annotation-reply/config-param.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/features/new-feature-panel/annotation-reply/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
-    },
     "ts/no-explicit-any": {
       "count": 3
     }
   },
   "app/components/base/features/new-feature-panel/annotation-reply/score-slider/base-slider/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
     "unicorn/prefer-number-properties": {
-      "count": 1
-    }
-  },
-  "app/components/base/features/new-feature-panel/annotation-reply/score-slider/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
@@ -1922,33 +2042,26 @@
       "count": 2
     }
   },
-  "app/components/base/features/new-feature-panel/conversation-opener/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
   "app/components/base/features/new-feature-panel/conversation-opener/modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
-    }
-  },
-  "app/components/base/features/new-feature-panel/dialog-wrapper.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/base/features/new-feature-panel/feature-bar.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/base/features/new-feature-panel/feature-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -1959,11 +2072,6 @@
   "app/components/base/features/new-feature-panel/file-upload/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
-    }
-  },
-  "app/components/base/features/new-feature-panel/file-upload/setting-content.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/base/features/new-feature-panel/file-upload/setting-modal.tsx": {
@@ -1981,17 +2089,19 @@
       "count": 3
     }
   },
+  "app/components/base/features/new-feature-panel/moderation/form-generation.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/features/new-feature-panel/moderation/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/base/features/new-feature-panel/moderation/moderation-setting-modal.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 2
     },
     "ts/no-explicit-any": {
       "count": 2
@@ -2003,8 +2113,8 @@
     }
   },
   "app/components/base/features/new-feature-panel/text-to-speech/param-config-content.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 4
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/base/features/new-feature-panel/text-to-speech/voice-settings.tsx": {
@@ -2027,12 +2137,10 @@
       "count": 1
     }
   },
-  "app/components/base/file-uploader/file-from-link-or-local/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
   "app/components/base/file-uploader/file-list-in-log.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react/no-missing-key": {
       "count": 1
     },
@@ -2048,32 +2156,37 @@
       "count": 3
     }
   },
+  "app/components/base/file-uploader/file-uploader-in-attachment/index.stories.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/file-uploader/file-uploader-in-chat-input/file-image-item.tsx": {
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
-  "app/components/base/file-uploader/file-uploader-in-chat-input/file-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+  "app/components/base/file-uploader/file-uploader-in-chat-input/index.stories.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/base/file-uploader/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
+    }
+  },
+  "app/components/base/file-uploader/pdf-preview.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/base/file-uploader/store.tsx": {
     "react-refresh/only-export-components": {
       "count": 4
-    }
-  },
-  "app/components/base/file-uploader/utils.spec.ts": {
-    "test/no-identical-title": {
-      "count": 1
-    },
-    "ts/no-explicit-any": {
-      "count": 2
     }
   },
   "app/components/base/file-uploader/utils.ts": {
@@ -2082,8 +2195,8 @@
     }
   },
   "app/components/base/form/components/base/base-field.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 4
+    "no-restricted-imports": {
+      "count": 2
     },
     "ts/no-explicit-any": {
       "count": 3
@@ -2171,6 +2284,9 @@
     }
   },
   "app/components/base/form/hooks/use-check-validated.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
@@ -2201,6 +2317,9 @@
     }
   },
   "app/components/base/image-uploader/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 4
     }
@@ -2210,7 +2329,15 @@
       "count": 1
     }
   },
+  "app/components/base/image-uploader/image-list.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/image-uploader/image-preview.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2230,29 +2357,6 @@
       "count": 1
     }
   },
-  "app/components/base/input-number/index.stories.tsx": {
-    "no-console": {
-      "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "app/components/base/input-number/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/input-with-copy/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/input/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/base/input/index.stories.tsx": {
     "no-console": {
       "count": 2
@@ -2264,9 +2368,6 @@
   "app/components/base/input/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
     }
   },
   "app/components/base/linked-apps-panel/index.tsx": {
@@ -2301,27 +2402,8 @@
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 7
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 9
-    }
-  },
-  "app/components/base/markdown-blocks/form.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
-    "ts/no-explicit-any": {
-      "count": 11
-    }
-  },
-  "app/components/base/markdown-blocks/img.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
     }
   },
   "app/components/base/markdown-blocks/link.tsx": {
@@ -2342,19 +2424,6 @@
   "app/components/base/markdown-blocks/plugin-paragraph.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
-  "app/components/base/markdown-blocks/pre-code.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "app/components/base/markdown-blocks/script-block.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
     }
   },
   "app/components/base/markdown-blocks/think-block.tsx": {
@@ -2380,11 +2449,6 @@
       "count": 1
     }
   },
-  "app/components/base/markdown/react-markdown-wrapper.tsx": {
-    "ts/no-explicit-any": {
-      "count": 9
-    }
-  },
   "app/components/base/mermaid/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 7
@@ -2392,11 +2456,8 @@
     "regexp/no-super-linear-backtracking": {
       "count": 3
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    },
     "ts/no-explicit-any": {
-      "count": 2
+      "count": 1
     }
   },
   "app/components/base/mermaid/utils.ts": {
@@ -2419,9 +2480,6 @@
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2431,19 +2489,9 @@
       "count": 3
     }
   },
-  "app/components/base/modal-like-wrap/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/base/modal/index.stories.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
-    }
-  },
-  "app/components/base/modal/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
     }
   },
   "app/components/base/modal/modal.stories.tsx": {
@@ -2454,12 +2502,10 @@
       "count": 1
     }
   },
-  "app/components/base/modal/modal.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
   "app/components/base/new-audio-button/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2484,11 +2530,6 @@
       "count": 2
     }
   },
-  "app/components/base/notion-page-selector/credential-selector/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/base/notion-page-selector/page-selector/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
@@ -2508,7 +2549,7 @@
     }
   },
   "app/components/base/param-item/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -2544,9 +2585,6 @@
     }
   },
   "app/components/base/prompt-editor/plugins/context-block/component.tsx": {
-    "tailwindcss/no-duplicate-classes": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2591,11 +2629,6 @@
       "count": 2
     }
   },
-  "app/components/base/prompt-editor/plugins/hitl-input-block/component-ui.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/base/prompt-editor/plugins/hitl-input-block/hitl-input-block-replacement-block.tsx": {
     "ts/no-explicit-any": {
       "count": 1
@@ -2604,14 +2637,6 @@
   "app/components/base/prompt-editor/plugins/hitl-input-block/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 3
-    }
-  },
-  "app/components/base/prompt-editor/plugins/hitl-input-block/input-field.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 7
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
     }
   },
   "app/components/base/prompt-editor/plugins/hitl-input-block/pre-populate.tsx": {
@@ -2624,6 +2649,11 @@
       "count": 1
     }
   },
+  "app/components/base/prompt-editor/plugins/hitl-input-block/variable-block.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/prompt-editor/plugins/last-run-block/component.tsx": {
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 2
@@ -2632,11 +2662,6 @@
   "app/components/base/prompt-editor/plugins/last-run-block/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 2
-    }
-  },
-  "app/components/base/prompt-editor/plugins/on-blur-or-focus-block.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
     }
   },
   "app/components/base/prompt-editor/plugins/query-block/index.tsx": {
@@ -2669,6 +2694,11 @@
       "count": 2
     }
   },
+  "app/components/base/prompt-editor/plugins/workflow-variable-block/component.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/prompt-editor/plugins/workflow-variable-block/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 4
@@ -2695,7 +2725,7 @@
     }
   },
   "app/components/base/qrcode/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -2714,7 +2744,7 @@
       "count": 2
     }
   },
-  "app/components/base/radio/context/index.tsx": {
+  "app/components/base/radio/context/index.ts": {
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2733,11 +2763,6 @@
     }
   },
   "app/components/base/search-input/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/segmented-control/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -2761,9 +2786,6 @@
     },
     "style/multiline-ternary": {
       "count": 2
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
@@ -2806,29 +2828,8 @@
     }
   },
   "app/components/base/switch/index.stories.tsx": {
-    "no-console": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 1
-    }
-  },
-  "app/components/base/switch/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 1
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
-    }
-  },
-  "app/components/base/tab-header/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/tab-slider-plain/index.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 2
     }
   },
   "app/components/base/tab-slider/index.tsx": {
@@ -2845,26 +2846,44 @@
     }
   },
   "app/components/base/tag-input/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/base/tag-management/index.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
-  "app/components/base/tag-management/panel.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
+  "app/components/base/tag-management/index.stories.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
-  "app/components/base/tag-management/trigger.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/base/tag-management/index.tsx": {
+    "no-restricted-imports": {
       "count": 2
     }
   },
+  "app/components/base/tag-management/panel.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "app/components/base/tag-management/selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/base/tag-management/tag-item-editor.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    }
+  },
+  "app/components/base/tag-management/tag-remove-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/base/text-generation/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -2879,27 +2898,6 @@
   },
   "app/components/base/textarea/index.tsx": {
     "react-refresh/only-export-components": {
-      "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
-  "app/components/base/timezone-label/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/base/toast/index.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/base/tooltip/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
@@ -2916,19 +2914,9 @@
       "count": 1
     }
   },
-  "app/components/base/voice-input/index.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 2
-    }
-  },
   "app/components/base/voice-input/utils.ts": {
     "ts/no-explicit-any": {
       "count": 4
-    }
-  },
-  "app/components/base/with-input-validation/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 2
     }
   },
   "app/components/base/with-input-validation/index.stories.tsx": {
@@ -2946,6 +2934,11 @@
       "count": 4
     }
   },
+  "app/components/billing/annotation-full/modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/billing/apps-full-in-dialog/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
@@ -2957,6 +2950,9 @@
     }
   },
   "app/components/billing/plan-upgrade-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -2969,11 +2965,6 @@
       "count": 2
     }
   },
-  "app/components/billing/pricing/header.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
   "app/components/billing/pricing/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
@@ -2981,9 +2972,6 @@
   },
   "app/components/billing/pricing/plan-switcher/plan-range-switcher.tsx": {
     "react-refresh/only-export-components": {
-      "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
@@ -2997,12 +2985,10 @@
       "count": 1
     }
   },
-  "app/components/billing/pricing/plans/cloud-plan-item/index.spec.tsx": {
-    "test/prefer-hooks-in-order": {
-      "count": 1
-    }
-  },
   "app/components/billing/pricing/plans/cloud-plan-item/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
@@ -3022,12 +3008,10 @@
       "count": 1
     }
   },
-  "app/components/billing/pricing/plans/self-hosted-plan-item/index.spec.tsx": {
-    "test/prefer-hooks-in-order": {
-      "count": 1
-    }
-  },
   "app/components/billing/pricing/plans/self-hosted-plan-item/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -3046,13 +3030,11 @@
     }
   },
   "app/components/billing/priority-label/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
-    }
-  },
-  "app/components/billing/upgrade-btn/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 9
     }
   },
   "app/components/billing/upgrade-btn/index.tsx": {
@@ -3061,6 +3043,9 @@
     }
   },
   "app/components/billing/usage-info/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
@@ -3070,20 +3055,9 @@
       "count": 1
     }
   },
-  "app/components/custom/custom-web-app-brand/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 7
-    }
-  },
-  "app/components/custom/custom-web-app-brand/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 12
-    },
-    "tailwindcss/no-unnecessary-whitespace": {
+  "app/components/custom/custom-web-app-brand/hooks/use-web-app-brand.ts": {
+    "no-restricted-imports": {
       "count": 1
-    },
-    "ts/no-explicit-any": {
-      "count": 2
     }
   },
   "app/components/datasets/chunk.tsx": {
@@ -3091,24 +3065,25 @@
       "count": 3
     }
   },
-  "app/components/datasets/common/document-picker/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/datasets/common/document-picker/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
-    }
-  },
-  "app/components/datasets/common/document-picker/preview-document-picker.spec.tsx": {
-    "ts/no-explicit-any": {
+    },
+    "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/datasets/common/document-picker/preview-document-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
+    }
+  },
+  "app/components/datasets/common/document-status-with-action/auto-disabled-document.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/common/image-list/more.tsx": {
@@ -3125,6 +3100,9 @@
     }
   },
   "app/components/datasets/common/image-uploader/hooks/use-upload.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -3135,6 +3113,9 @@
     }
   },
   "app/components/datasets/common/image-uploader/image-uploader-in-retrieval-testing/image-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -3144,22 +3125,20 @@
       "count": 4
     }
   },
-  "app/components/datasets/common/retrieval-method-config/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/datasets/common/retrieval-method-info/index.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
   "app/components/datasets/common/retrieval-param-config/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/datasets/create-from-pipeline/create-options/create-from-dsl-modal/dsl-confirm-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -3169,7 +3148,15 @@
       "count": 1
     }
   },
+  "app/components/datasets/create-from-pipeline/create-options/create-from-dsl-modal/hooks/use-dsl-import.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/create-from-pipeline/create-options/create-from-dsl-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -3181,6 +3168,11 @@
   },
   "app/components/datasets/create-from-pipeline/create-options/create-from-dsl-modal/tab/item.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/create-from-pipeline/create-options/create-from-dsl-modal/uploader.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3198,12 +3190,20 @@
     }
   },
   "app/components/datasets/create-from-pipeline/list/create-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/datasets/create-from-pipeline/list/customized-list.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/create-from-pipeline/list/template-card/actions.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3218,12 +3218,23 @@
     }
   },
   "app/components/datasets/create-from-pipeline/list/template-card/details/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/components/datasets/create-from-pipeline/list/template-card/edit-pipeline-info.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 3
+    }
+  },
+  "app/components/datasets/create-from-pipeline/list/template-card/index.tsx": {
+    "no-restricted-imports": {
       "count": 3
     }
   },
@@ -3238,8 +3249,16 @@
     }
   },
   "app/components/datasets/create/embedding-process/indexing-progress-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
+    }
+  },
+  "app/components/datasets/create/empty-dataset-creation-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/datasets/create/file-preview/index.tsx": {
@@ -3247,9 +3266,9 @@
       "count": 1
     }
   },
-  "app/components/datasets/create/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 16
+  "app/components/datasets/create/file-uploader/hooks/use-file-upload.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/create/notion-page-preview/index.tsx": {
@@ -3270,39 +3289,29 @@
       "count": 1
     }
   },
-  "app/components/datasets/create/step-three/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 7
-    }
-  },
   "app/components/datasets/create/step-three/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     }
   },
   "app/components/datasets/create/step-two/components/general-chunking-options.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 4
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/create/step-two/components/indexing-mode-section.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 8
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/datasets/create/step-two/components/inputs.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
-  "app/components/datasets/create/step-two/components/option-card.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/datasets/create/step-two/components/parent-child-options.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+  "app/components/datasets/create/step-two/hooks/use-document-creation.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/create/step-two/hooks/use-indexing-config.ts": {
@@ -3311,11 +3320,17 @@
     }
   },
   "app/components/datasets/create/step-two/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/datasets/create/step-two/language-select/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -3330,8 +3345,8 @@
       "count": 2
     }
   },
-  "app/components/datasets/create/stop-embedding-modal/index.spec.tsx": {
-    "test/prefer-hooks-in-order": {
+  "app/components/datasets/create/stop-embedding-modal/index.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3340,9 +3355,19 @@
       "count": 1
     }
   },
+  "app/components/datasets/create/website/base/checkbox-with-label.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/create/website/base/error-message.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
+    }
+  },
+  "app/components/datasets/create/website/base/field.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/create/website/base/header.tsx": {
@@ -3359,6 +3384,9 @@
     "no-console": {
       "count": 1
     },
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -3367,9 +3395,6 @@
     }
   },
   "app/components/datasets/create/website/firecrawl/options.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -3381,6 +3406,9 @@
   },
   "app/components/datasets/create/website/jina-reader/index.tsx": {
     "no-console": {
+      "count": 1
+    },
+    "no-restricted-imports": {
       "count": 1
     },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
@@ -3412,6 +3440,9 @@
     "no-console": {
       "count": 1
     },
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -3427,9 +3458,29 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/components/list.tsx": {
-    "react-refresh/only-export-components": {
+  "app/components/datasets/documents/components/document-list/components/document-table-row.tsx": {
+    "no-restricted-imports": {
       "count": 1
+    }
+  },
+  "app/components/datasets/documents/components/document-list/hooks/use-document-actions.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/components/documents-header.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/components/operations.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    }
+  },
+  "app/components/datasets/documents/components/rename-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/datasets/documents/create-from-pipeline/actions/index.tsx": {
@@ -3442,9 +3493,9 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/base/credential-selector/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 4
+  "app/components/datasets/documents/create-from-pipeline/data-source/base/credential-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/base/credential-selector/item.tsx": {
@@ -3457,29 +3508,20 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/base/header.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 4
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/base/header.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-documents/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 10
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-documents/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
-    }
-  },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-documents/page-selector/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 5
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-documents/page-selector/index.tsx": {
@@ -3492,17 +3534,15 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/connect/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/connect/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/header/breadcrumbs/bucket.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -3513,6 +3553,9 @@
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/header/breadcrumbs/dropdown/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -3532,11 +3575,6 @@
       "count": 3
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 3
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/list/empty-folder.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
@@ -3547,14 +3585,9 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/list/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/file-list/list/item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/header.tsx": {
@@ -3562,12 +3595,10 @@
       "count": 1
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 11
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/online-drive/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 5
     }
@@ -3588,6 +3619,9 @@
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/website-crawl/base/checkbox-with-label.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -3612,22 +3646,15 @@
       "count": 2
     }
   },
-  "app/components/datasets/documents/create-from-pipeline/data-source/website-crawl/base/options/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 9
-    }
-  },
   "app/components/datasets/documents/create-from-pipeline/data-source/website-crawl/base/options/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
-    }
-  },
-  "app/components/datasets/documents/create-from-pipeline/data-source/website-crawl/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 11
     }
   },
   "app/components/datasets/documents/create-from-pipeline/data-source/website-crawl/index.tsx": {
@@ -3649,6 +3676,9 @@
     }
   },
   "app/components/datasets/documents/create-from-pipeline/preview/online-document-preview.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -3662,6 +3692,9 @@
     }
   },
   "app/components/datasets/documents/create-from-pipeline/process-documents/form.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -3677,6 +3710,9 @@
     }
   },
   "app/components/datasets/documents/create-from-pipeline/processing/embedding-process/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -3687,11 +3723,17 @@
     }
   },
   "app/components/datasets/documents/detail/batch-modal/csv-uploader.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/datasets/documents/detail/batch-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
@@ -3717,6 +3759,9 @@
     }
   },
   "app/components/datasets/documents/detail/completed/common/batch-action.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -3745,6 +3790,9 @@
     }
   },
   "app/components/datasets/documents/detail/completed/common/regeneration-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
@@ -3759,13 +3807,41 @@
       "count": 2
     }
   },
+  "app/components/datasets/documents/detail/completed/common/summary-status.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/documents/detail/completed/common/summary-text.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/datasets/documents/detail/completed/components/menu-bar.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/completed/display-toggle.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/completed/hooks/use-child-segment-data.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/completed/hooks/use-search-filter.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/completed/hooks/use-segment-list-data.ts": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3775,6 +3851,9 @@
     }
   },
   "app/components/datasets/documents/detail/completed/new-child-segment.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -3788,6 +3867,9 @@
     }
   },
   "app/components/datasets/documents/detail/completed/segment-card/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -3799,6 +3881,11 @@
   },
   "app/components/datasets/documents/detail/completed/skeleton/parent-chunk-card-skeleton.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/completed/status-item.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3817,7 +3904,35 @@
       "count": 3
     }
   },
+  "app/components/datasets/documents/detail/embedding/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/metadata/components/doc-type-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/metadata/components/field-info.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/documents/detail/metadata/hooks/use-metadata-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/documents/detail/new-segment.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -3826,6 +3941,9 @@
     }
   },
   "app/components/datasets/documents/detail/segment-add/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 1
     },
@@ -3851,13 +3969,8 @@
       "count": 3
     }
   },
-  "app/components/datasets/documents/hooks/use-documents-page-state.ts": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 12
-    }
-  },
-  "app/components/datasets/documents/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+  "app/components/datasets/documents/status-item/index.tsx": {
+    "no-restricted-imports": {
       "count": 2
     }
   },
@@ -3867,6 +3980,9 @@
     }
   },
   "app/components/datasets/external-api/external-api-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -3880,7 +3996,15 @@
     }
   },
   "app/components/datasets/external-api/external-knowledge-api-card/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/external-knowledge-base/connector/index.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3926,6 +4050,9 @@
     }
   },
   "app/components/datasets/extra-info/api-access/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -3936,11 +4063,17 @@
     }
   },
   "app/components/datasets/extra-info/service-api/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/datasets/extra-info/statistics.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -3959,16 +4092,17 @@
     }
   },
   "app/components/datasets/hit-testing/components/chunk-detail-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
-  "app/components/datasets/hit-testing/components/query-input/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
   "app/components/datasets/hit-testing/components/query-input/textarea.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -3979,6 +4113,9 @@
     }
   },
   "app/components/datasets/hit-testing/components/result-item-external.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -3998,7 +4135,15 @@
       "count": 1
     }
   },
+  "app/components/datasets/hit-testing/modify-retrieval-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/list/dataset-card/components/dataset-card-footer.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4008,22 +4153,30 @@
       "count": 3
     }
   },
+  "app/components/datasets/list/dataset-card/components/dataset-card-modals.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/list/dataset-card/components/description.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
+  "app/components/datasets/list/dataset-card/components/operations-popover.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/list/dataset-card/hooks/use-dataset-card-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
   },
   "app/components/datasets/list/dataset-card/operation-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/datasets/list/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4035,6 +4188,11 @@
   },
   "app/components/datasets/metadata/edit-metadata-batch/edit-row.tsx": {
     "tailwindcss/no-unnecessary-whitespace": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/metadata/edit-metadata-batch/edited-beacon.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -4057,16 +4215,27 @@
     }
   },
   "app/components/datasets/metadata/edit-metadata-batch/modal.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 3
     }
   },
+  "app/components/datasets/metadata/hooks/use-batch-edit-document-metadata.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/metadata/hooks/use-edit-dataset-metadata.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
   },
   "app/components/datasets/metadata/hooks/use-metadata-document.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -4077,11 +4246,17 @@
     }
   },
   "app/components/datasets/metadata/metadata-dataset/create-metadata-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/datasets/metadata/metadata-dataset/dataset-metadata-drawer.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -4091,6 +4266,11 @@
   },
   "app/components/datasets/metadata/metadata-dataset/field.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/metadata/metadata-dataset/select-metadata-modal.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -4108,6 +4288,9 @@
     }
   },
   "app/components/datasets/metadata/metadata-document/info-group.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -4125,6 +4308,11 @@
       "count": 1
     }
   },
+  "app/components/datasets/rename-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
   "app/components/datasets/settings/form/components/basic-info-section.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
@@ -4140,8 +4328,18 @@
       "count": 7
     }
   },
+  "app/components/datasets/settings/form/hooks/use-form-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/datasets/settings/index-method/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/datasets/settings/index-method/keyword-number.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -4151,6 +4349,9 @@
     }
   },
   "app/components/datasets/settings/permission-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react/no-missing-key": {
       "count": 1
     },
@@ -4169,6 +4370,9 @@
     }
   },
   "app/components/datasets/settings/summary-index-setting.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 11
     }
@@ -4181,14 +4385,6 @@
       "count": 9
     }
   },
-  "app/components/develop/doc.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 3
-    }
-  },
   "app/components/develop/md.tsx": {
     "ts/no-empty-object-type": {
       "count": 1
@@ -4197,24 +4393,24 @@
       "count": 2
     }
   },
+  "app/components/develop/secret-key/input-copy.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/develop/secret-key/secret-key-button.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
-  "app/components/explore/app-card/index.spec.tsx": {
-    "ts/no-explicit-any": {
+  "app/components/develop/secret-key/secret-key-generate.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
-  "app/components/explore/app-card/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    }
-  },
-  "app/components/explore/app-list/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
+  "app/components/develop/secret-key/secret-key-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/explore/banner/banner-item.tsx": {
@@ -4236,6 +4432,9 @@
     }
   },
   "app/components/explore/create-app-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -4246,12 +4445,10 @@
       "count": 1
     }
   },
-  "app/components/explore/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 1
-    }
-  },
   "app/components/explore/item-operation/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
@@ -4262,11 +4459,8 @@
     }
   },
   "app/components/explore/sidebar/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    },
-    "ts/no-explicit-any": {
-      "count": 1
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/explore/sidebar/no-apps/index.tsx": {
@@ -4274,12 +4468,10 @@
       "count": 3
     }
   },
-  "app/components/explore/try-app/app-info/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
   "app/components/explore/try-app/app/chat.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4289,6 +4481,11 @@
       "count": 2
     },
     "tailwindcss/no-unnecessary-whitespace": {
+      "count": 1
+    }
+  },
+  "app/components/explore/try-app/index.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -4338,22 +4535,25 @@
       "count": 1
     }
   },
+  "app/components/goto-anything/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-about/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-dropdown/compliance.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
-    }
-  },
-  "app/components/header/account-dropdown/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 12
-    }
-  },
-  "app/components/header/account-dropdown/support.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/header/account-dropdown/workplace-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -4366,7 +4566,25 @@
       "count": 2
     }
   },
+  "app/components/header/account-setting/api-based-extension-page/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/api-based-extension-page/modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "app/components/header/account-setting/api-based-extension-page/selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/data-source-page-new/card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -4375,6 +4593,9 @@
     }
   },
   "app/components/header/account-setting/data-source-page-new/configure.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4401,6 +4622,9 @@
     }
   },
   "app/components/header/account-setting/data-source-page-new/operator.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     }
@@ -4410,27 +4634,47 @@
       "count": 2
     }
   },
+  "app/components/header/account-setting/data-source-page/data-source-notion/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/data-source-page/data-source-notion/operate/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/components/header/account-setting/data-source-page/data-source-website/config-firecrawl-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/header/account-setting/data-source-page/data-source-website/config-jina-reader-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/header/account-setting/data-source-page/data-source-website/config-watercrawl-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/header/account-setting/data-source-page/data-source-website/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -4451,9 +4695,6 @@
   "app/components/header/account-setting/index.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
-    },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 7
     }
   },
   "app/components/header/account-setting/key-validator/declarations.ts": {
@@ -4461,20 +4702,48 @@
       "count": 1
     }
   },
-  "app/components/header/account-setting/members-page/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 12
+  "app/components/header/account-setting/language-page/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
     }
   },
-  "app/components/header/account-setting/members-page/invite-modal/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 3
-    },
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/header/account-setting/members-page/edit-workspace-modal/index.tsx": {
+    "no-restricted-imports": {
       "count": 2
     }
   },
+  "app/components/header/account-setting/members-page/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/members-page/invite-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
+    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+      "count": 3
+    }
+  },
+  "app/components/header/account-setting/members-page/invite-modal/role-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/members-page/invited-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "app/components/header/account-setting/members-page/invited-modal/invitation-link.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/members-page/operation/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     }
@@ -4485,16 +4754,16 @@
     }
   },
   "app/components/header/account-setting/members-page/transfer-ownership-modal/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 16
+    "no-restricted-imports": {
+      "count": 2
     },
     "ts/no-explicit-any": {
       "count": 3
     }
   },
   "app/components/header/account-setting/members-page/transfer-ownership-modal/member-selector.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 2
@@ -4505,22 +4774,12 @@
       "count": 4
     }
   },
-  "app/components/header/account-setting/model-provider-page/hooks.spec.ts": {
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
   "app/components/header/account-setting/model-provider-page/hooks.ts": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
     "ts/no-explicit-any": {
       "count": 3
-    }
-  },
-  "app/components/header/account-setting/model-provider-page/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 5
     }
   },
   "app/components/header/account-setting/model-provider-page/install-from-marketplace.tsx": {
@@ -4537,6 +4796,9 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-auth/add-custom-model.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -4547,11 +4809,17 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-auth/authorized/credential-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/header/account-setting/model-provider-page/model-auth/authorized/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -4564,12 +4832,23 @@
       "count": 1
     }
   },
+  "app/components/header/account-setting/model-provider-page/model-auth/config-provider.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/model-provider-page/model-auth/credential-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/components/header/account-setting/model-provider-page/model-auth/hooks/use-auth.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 6
     }
@@ -4580,6 +4859,9 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-auth/switch-credential-in-load-balancing.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -4590,8 +4872,8 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-modal/Form.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 10
+    "no-restricted-imports": {
+      "count": 2
     },
     "ts/no-explicit-any": {
       "count": 6
@@ -4603,6 +4885,9 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     },
@@ -4629,6 +4914,9 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-parameter-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -4642,16 +4930,22 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-parameter-modal/parameter-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/header/account-setting/model-provider-page/model-parameter-modal/presets-parameter.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/header/account-setting/model-provider-page/model-parameter-modal/status-indicators.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -4660,18 +4954,47 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/model-parameter-modal/trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 2
     }
   },
   "app/components/header/account-setting/model-provider-page/model-selector/deprecated-model-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
+  "app/components/header/account-setting/model-provider-page/model-selector/feature-icon.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/model-provider-page/model-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/model-provider-page/model-selector/model-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/model-provider-page/model-selector/popup-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
+    }
+  },
+  "app/components/header/account-setting/model-provider-page/model-selector/popup.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/add-model-button.tsx": {
@@ -4680,11 +5003,17 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/cooldown-timer.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/credential-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -4693,14 +5022,14 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/model-list-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4711,28 +5040,49 @@
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/model-load-balancing-configs.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 5
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-added-card/model-load-balancing-modal.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 1
+    "no-restricted-imports": {
+      "count": 3
     },
-    "tailwindcss/enforce-consistent-class-order": {
+    "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
     "ts/no-explicit-any": {
       "count": 3
     }
   },
+  "app/components/header/account-setting/model-provider-page/provider-added-card/priority-use-tip.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/header/account-setting/model-provider-page/provider-added-card/quota-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/header/account-setting/model-provider-page/provider-icon/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/header/account-setting/model-provider-page/system-model-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    }
+  },
+  "app/components/header/account-setting/plugin-page/SerpapiPlugin.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -4774,12 +5124,20 @@
       "count": 1
     }
   },
+  "app/components/plugins/base/badges/icon-with-tooltip.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/base/deprecation-notice.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/plugins/base/key-value-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -4831,11 +5189,17 @@
     }
   },
   "app/components/plugins/install-plugin/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 4
     }
   },
   "app/components/plugins/install-plugin/install-bundle/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 1
     },
@@ -4848,20 +5212,15 @@
       "count": 1
     }
   },
-  "app/components/plugins/install-plugin/install-bundle/steps/install-multi.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 5
-    },
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
   "app/components/plugins/install-plugin/install-bundle/steps/install.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/plugins/install-plugin/install-from-github/index.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -4875,6 +5234,9 @@
     }
   },
   "app/components/plugins/install-plugin/install-from-github/steps/selectPackage.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -4885,6 +5247,9 @@
     }
   },
   "app/components/plugins/install-plugin/install-from-local-package/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4903,16 +5268,11 @@
     }
   },
   "app/components/plugins/install-plugin/install-from-marketplace/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
-    }
-  },
-  "app/components/plugins/install-plugin/install-from-marketplace/steps/install.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 3
-    },
-    "unused-imports/no-unused-vars": {
-      "count": 2
     }
   },
   "app/components/plugins/install-plugin/install-from-marketplace/steps/install.tsx": {
@@ -4959,6 +5319,9 @@
     }
   },
   "app/components/plugins/marketplace/search-box/tags-filter.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -4973,12 +5336,10 @@
       "count": 2
     }
   },
-  "app/components/plugins/marketplace/sort-dropdown/index.spec.tsx": {
-    "unused-imports/no-unused-vars": {
-      "count": 1
-    }
-  },
   "app/components/plugins/marketplace/sort-dropdown/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -4992,16 +5353,25 @@
     }
   },
   "app/components/plugins/plugin-auth/authorize/api-key-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
   },
   "app/components/plugins/plugin-auth/authorize/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/plugins/plugin-auth/authorize/oauth-client-settings.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
@@ -5012,6 +5382,9 @@
     }
   },
   "app/components/plugins/plugin-auth/authorized/index.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -5020,6 +5393,9 @@
     }
   },
   "app/components/plugins/plugin-auth/authorized/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -5028,6 +5404,9 @@
     }
   },
   "app/components/plugins/plugin-auth/hooks/use-plugin-auth-action.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
@@ -5066,6 +5445,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/app-selector/app-inputs-form.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -5079,6 +5461,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/app-selector/app-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -5089,6 +5474,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/app-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -5101,12 +5489,33 @@
       "count": 1
     }
   },
+  "app/components/plugins/plugin-detail-panel/detail-header/components/header-modals.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/plugin-detail-panel/detail-header/components/plugin-source-badge.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
+  "app/components/plugins/plugin-detail-panel/detail-header/hooks/use-plugin-operations.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/plugins/plugin-detail-panel/detail-header/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/plugin-detail-panel/endpoint-card.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -5115,6 +5524,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/endpoint-list.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -5123,6 +5535,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/endpoint-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -5139,6 +5554,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/model-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -5152,6 +5570,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/model-selector/tts-params-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -5159,15 +5580,10 @@
       "count": 2
     }
   },
-  "app/components/plugins/plugin-detail-panel/multiple-tool-selector/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 5
-    },
-    "unused-imports/no-unused-vars": {
-      "count": 2
-    }
-  },
   "app/components/plugins/plugin-detail-panel/multiple-tool-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -5176,6 +5592,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/operation-dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -5193,17 +5612,43 @@
       "count": 2
     }
   },
+  "app/components/plugins/plugin-detail-panel/subscription-list/create/common-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/plugin-detail-panel/subscription-list/create/components/modal-steps.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
+  "app/components/plugins/plugin-detail-panel/subscription-list/create/hooks/use-common-modal-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/plugins/plugin-detail-panel/subscription-list/create/hooks/use-oauth-client-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/plugins/plugin-detail-panel/subscription-list/create/index.tsx": {
+    "no-restricted-imports": {
+      "count": 4
+    }
+  },
   "app/components/plugins/plugin-detail-panel/subscription-list/create/oauth-client.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/delete-confirm.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -5212,8 +5657,21 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/edit/apikey-edit-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
+    }
+  },
+  "app/components/plugins/plugin-detail-panel/subscription-list/edit/manual-edit-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
+  "app/components/plugins/plugin-detail-panel/subscription-list/edit/oauth-edit-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/index.tsx": {
@@ -5222,11 +5680,17 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/list-view.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/log-viewer.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -5235,26 +5699,41 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/selector-entry.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/selector-view.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/plugins/plugin-detail-panel/subscription-list/subscription-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/plugins/plugin-detail-panel/tool-selector/components/reasoning-config-form.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
   "app/components/plugins/plugin-detail-panel/tool-selector/components/schema-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -5264,8 +5743,13 @@
       "count": 2
     }
   },
+  "app/components/plugins/plugin-detail-panel/tool-selector/components/tool-credentials-form.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/plugin-detail-panel/tool-selector/components/tool-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 2
     }
   },
@@ -5280,6 +5764,9 @@
     }
   },
   "app/components/plugins/plugin-detail-panel/tool-selector/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -5297,17 +5784,15 @@
       "count": 3
     }
   },
-  "app/components/plugins/plugin-item/action.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "app/components/plugins/plugin-item/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 10
+  "app/components/plugins/plugin-item/action.tsx": {
+    "no-restricted-imports": {
+      "count": 3
     }
   },
   "app/components/plugins/plugin-item/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     },
@@ -5315,32 +5800,25 @@
       "count": 1
     }
   },
-  "app/components/plugins/plugin-mutation-model/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
   "app/components/plugins/plugin-mutation-model/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
-  "app/components/plugins/plugin-page/context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
-    },
+  "app/components/plugins/plugin-page/context.ts": {
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/plugins/plugin-page/debug-info.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
-    }
-  },
-  "app/components/plugins/plugin-page/empty/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 7
     }
   },
   "app/components/plugins/plugin-page/empty/index.tsx": {
@@ -5352,16 +5830,30 @@
     }
   },
   "app/components/plugins/plugin-page/filter-management/category-filter.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/plugins/plugin-page/filter-management/tag-filter.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
+  "app/components/plugins/plugin-page/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/plugins/plugin-page/install-plugin-dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -5369,9 +5861,9 @@
       "count": 2
     }
   },
-  "app/components/plugins/plugin-page/list/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 4
+  "app/components/plugins/plugin-page/plugin-info.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/plugins/plugin-page/plugin-tasks/components/plugin-task-list.tsx": {
@@ -5379,19 +5871,24 @@
       "count": 2
     }
   },
-  "app/components/plugins/plugin-page/plugin-tasks/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 2
+  "app/components/plugins/plugin-page/plugin-tasks/components/task-status-indicator.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/plugins/plugin-page/plugin-tasks/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/plugins/plugin-page/use-reference-setting.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/plugins/provider-card.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
-    }
-  },
-  "app/components/plugins/reference-setting-modal/auto-update-setting/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 7
     }
   },
   "app/components/plugins/reference-setting-modal/auto-update-setting/index.tsx": {
@@ -5420,6 +5917,9 @@
     }
   },
   "app/components/plugins/reference-setting-modal/auto-update-setting/strategy-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -5432,12 +5932,15 @@
       "count": 1
     }
   },
-  "app/components/plugins/reference-setting-modal/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 7
+  "app/components/plugins/reference-setting-modal/auto-update-setting/tool-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/plugins/reference-setting-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -5458,16 +5961,17 @@
     }
   },
   "app/components/plugins/update-plugin/from-market-place.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
-  "app/components/plugins/update-plugin/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 5
-    }
-  },
   "app/components/plugins/update-plugin/plugin-version-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -5483,6 +5987,9 @@
     }
   },
   "app/components/rag-pipeline/components/conversion.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -5495,6 +6002,11 @@
   "app/components/rag-pipeline/components/panel/input-field/editor/form/hooks.ts": {
     "ts/no-explicit-any": {
       "count": 2
+    }
+  },
+  "app/components/rag-pipeline/components/panel/input-field/editor/form/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/rag-pipeline/components/panel/input-field/editor/form/initial-fields.tsx": {
@@ -5525,8 +6037,8 @@
       "count": 3
     }
   },
-  "app/components/rag-pipeline/components/panel/input-field/field-list/index.spec.tsx": {
-    "ts/no-explicit-any": {
+  "app/components/rag-pipeline/components/panel/input-field/field-list/hooks.ts": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -5536,6 +6048,9 @@
     }
   },
   "app/components/rag-pipeline/components/panel/input-field/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -5546,6 +6061,9 @@
     }
   },
   "app/components/rag-pipeline/components/panel/input-field/label-right-content/global-inputs.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -5576,6 +6094,9 @@
     }
   },
   "app/components/rag-pipeline/components/panel/test-run/preparation/document-processing/options.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 2
     }
@@ -5614,6 +6135,9 @@
     }
   },
   "app/components/rag-pipeline/components/publish-as-knowledge-pipeline-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -5631,7 +6155,15 @@
       "count": 1
     }
   },
+  "app/components/rag-pipeline/components/rag-pipeline-header/publisher/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/rag-pipeline/components/rag-pipeline-header/publisher/popup.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
@@ -5650,16 +6182,25 @@
     }
   },
   "app/components/rag-pipeline/components/update-dsl-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/rag-pipeline/components/version-mismatch-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/rag-pipeline/hooks/use-DSL.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -5689,9 +6230,9 @@
       "count": 1
     }
   },
-  "app/components/rag-pipeline/index.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 8
+  "app/components/rag-pipeline/hooks/use-update-dsl-modal.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/rag-pipeline/store/index.ts": {
@@ -5704,23 +6245,31 @@
       "count": 1
     }
   },
+  "app/components/share/text-generation/hooks/use-text-generation-app-state.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/share/text-generation/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+    "no-restricted-imports": {
       "count": 1
     },
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 6
-    },
-    "ts/no-explicit-any": {
-      "count": 8
+    "react-hooks-extra/no-direct-set-state-in-use-effect": {
+      "count": 1
     }
   },
   "app/components/share/text-generation/info-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/share/text-generation/menu-dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -5737,20 +6286,15 @@
     }
   },
   "app/components/share/text-generation/result/index.tsx": {
-    "react-hooks-extra/no-direct-set-state-in-use-effect": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
-      "count": 3
+      "count": 1
     }
   },
   "app/components/share/text-generation/run-batch/csv-download/index.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/share/text-generation/run-batch/csv-reader/index.spec.tsx": {
-    "ts/no-explicit-any": {
       "count": 2
     }
   },
@@ -5763,6 +6307,9 @@
     }
   },
   "app/components/share/text-generation/run-once/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -5784,11 +6331,17 @@
     }
   },
   "app/components/tools/edit-custom-collection-modal/config-credentials.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     }
   },
   "app/components/tools/edit-custom-collection-modal/get-schema.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -5800,6 +6353,9 @@
     }
   },
   "app/components/tools/edit-custom-collection-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
@@ -5825,11 +6381,17 @@
     }
   },
   "app/components/tools/labels/filter.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/tools/labels/selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
@@ -5848,6 +6410,9 @@
     }
   },
   "app/components/tools/mcp/detail/content.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 12
     },
@@ -5856,11 +6421,17 @@
     }
   },
   "app/components/tools/mcp/detail/operation-dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/tools/mcp/detail/tool-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
@@ -5870,7 +6441,15 @@
       "count": 3
     }
   },
+  "app/components/tools/mcp/hooks/use-mcp-modal-form.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/tools/mcp/mcp-server-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -5887,16 +6466,25 @@
     }
   },
   "app/components/tools/mcp/mcp-service-card.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
   },
   "app/components/tools/mcp/modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     }
   },
   "app/components/tools/mcp/provider-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     },
@@ -5928,11 +6516,17 @@
     }
   },
   "app/components/tools/provider/custom-create-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/tools/provider/detail.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 10
     }
@@ -5948,6 +6542,9 @@
     }
   },
   "app/components/tools/setting/build-in/config-credentials.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     },
@@ -5960,12 +6557,20 @@
       "count": 4
     }
   },
-  "app/components/tools/workflow-tool/configure-button.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+  "app/components/tools/workflow-tool/confirm-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/tools/workflow-tool/hooks/use-configure-button.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/tools/workflow-tool/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     },
@@ -5974,16 +6579,21 @@
     }
   },
   "app/components/tools/workflow-tool/method-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
   },
   "app/components/workflow-app/components/workflow-children.tsx": {
-    "no-console": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 3
+    }
+  },
+  "app/components/workflow-app/components/workflow-header/features-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow-app/components/workflow-main.tsx": {
@@ -5991,22 +6601,10 @@
       "count": 2
     }
   },
-  "app/components/workflow-app/components/workflow-onboarding-modal/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
-    }
-  },
-  "app/components/workflow-app/components/workflow-onboarding-modal/start-node-option.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
-    }
-  },
-  "app/components/workflow-app/components/workflow-onboarding-modal/start-node-selection-panel.spec.tsx": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/workflow-app/hooks/use-DSL.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -6027,6 +6625,9 @@
     }
   },
   "app/components/workflow-app/hooks/use-workflow-run.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 13
     }
@@ -6046,11 +6647,6 @@
       "count": 2
     }
   },
-  "app/components/workflow/__tests__/trigger-status-sync.test.tsx": {
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
   "app/components/workflow/block-selector/all-start-blocks.tsx": {
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
@@ -6065,11 +6661,17 @@
     }
   },
   "app/components/workflow/block-selector/blocks.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/block-selector/featured-tools.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -6084,6 +6686,9 @@
     }
   },
   "app/components/workflow/block-selector/featured-triggers.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -6107,7 +6712,15 @@
       "count": 1
     }
   },
+  "app/components/workflow/block-selector/main.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/block-selector/market-place-plugin/action.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -6142,18 +6755,29 @@
     }
   },
   "app/components/workflow/block-selector/start-blocks.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/components/workflow/block-selector/tabs.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
-  "app/components/workflow/block-selector/tool/action-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/workflow/block-selector/tool-picker.tsx": {
+    "no-restricted-imports": {
       "count": 2
+    }
+  },
+  "app/components/workflow/block-selector/tool/action-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/block-selector/tool/tool-list-flat-view/list.tsx": {
@@ -6170,8 +6794,8 @@
     }
   },
   "app/components/workflow/block-selector/trigger-plugin/action-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
@@ -6217,8 +6841,16 @@
     }
   },
   "app/components/workflow/dsl-export-confirm-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
+    }
+  },
+  "app/components/workflow/header/checklist.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/header/editing-title.tsx": {
@@ -6227,6 +6859,9 @@
     }
   },
   "app/components/workflow/header/header-in-restoring.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
@@ -6238,6 +6873,9 @@
   },
   "app/components/workflow/header/run-mode.tsx": {
     "no-console": {
+      "count": 1
+    },
+    "no-restricted-imports": {
       "count": 1
     },
     "tailwindcss/enforce-consistent-class-order": {
@@ -6253,6 +6891,9 @@
     }
   },
   "app/components/workflow/header/test-run-menu.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 1
     },
@@ -6266,11 +6907,22 @@
     }
   },
   "app/components/workflow/header/version-history-button.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
+  "app/components/workflow/header/view-history.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
   "app/components/workflow/header/view-workflow-history.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -6286,6 +6938,9 @@
     }
   },
   "app/components/workflow/hooks/use-checklist.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-empty-object-type": {
       "count": 2
     },
@@ -6364,6 +7019,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/agent-strategy-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "ts/no-explicit-any": {
       "count": 4
     }
@@ -6373,7 +7031,7 @@
       "count": 1
     },
     "ts/no-explicit-any": {
-      "count": 4
+      "count": 3
     }
   },
   "app/components/workflow/nodes/_base/components/before-run-form/bool-input.tsx": {
@@ -6382,8 +7040,8 @@
     }
   },
   "app/components/workflow/nodes/_base/components/before-run-form/form-item.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 11
@@ -6398,6 +7056,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/before-run-form/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 11
     }
@@ -6409,6 +7070,11 @@
   },
   "app/components/workflow/nodes/_base/components/collapse/field-collapse.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/_base/components/config-vision.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6452,6 +7118,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/error-handle/error-handle-on-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -6462,6 +7131,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/error-handle/error-handle-type-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -6477,6 +7149,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/field.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -6497,6 +7172,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/form-input-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -6504,8 +7182,18 @@
       "count": 33
     }
   },
+  "app/components/workflow/nodes/_base/components/form-input-type-switch.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/_base/components/group.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/_base/components/help-link.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6515,7 +7203,7 @@
     }
   },
   "app/components/workflow/nodes/_base/components/input-support-select-var.tsx": {
-    "tailwindcss/no-unnecessary-whitespace": {
+    "no-restricted-imports": {
       "count": 1
     },
     "ts/no-explicit-any": {
@@ -6528,6 +7216,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/layout/field-title.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -6544,6 +7235,11 @@
   },
   "app/components/workflow/nodes/_base/components/mcp-tool-availability.tsx": {
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/_base/components/mcp-tool-not-support-tooltip.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6579,7 +7275,15 @@
     }
   },
   "app/components/workflow/nodes/_base/components/next-step/operator.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/_base/components/node-control.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6595,6 +7299,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/option-card.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -6604,7 +7311,15 @@
       "count": 3
     }
   },
+  "app/components/workflow/nodes/_base/components/panel-operator/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/_base/components/prompt/editor.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 2
     },
@@ -6617,14 +7332,14 @@
       "count": 1
     }
   },
-  "app/components/workflow/nodes/_base/components/retry/retry-on-node.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+  "app/components/workflow/nodes/_base/components/remove-effect-var-confirm.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
-  "app/components/workflow/nodes/_base/components/retry/retry-on-panel.tsx": {
+  "app/components/workflow/nodes/_base/components/retry/retry-on-node.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+      "count": 1
     }
   },
   "app/components/workflow/nodes/_base/components/selector.tsx": {
@@ -6636,6 +7351,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/setting-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -6644,12 +7362,20 @@
     }
   },
   "app/components/workflow/nodes/_base/components/switch-plugin-version.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/_base/components/title-description-input.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/_base/components/variable/constant-field.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6664,6 +7390,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/variable/object-child-tree-panel/picker/field.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -6676,6 +7405,11 @@
   "app/components/workflow/nodes/_base/components/variable/object-child-tree-panel/show/field.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
+    }
+  },
+  "app/components/workflow/nodes/_base/components/variable/output-var-list.tsx": {
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/components/workflow/nodes/_base/components/variable/utils.ts": {
@@ -6691,7 +7425,15 @@
       "count": 1
     }
   },
+  "app/components/workflow/nodes/_base/components/variable/var-list.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
   "app/components/workflow/nodes/_base/components/variable/var-reference-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -6711,6 +7453,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/variable/var-reference-vars.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     },
@@ -6718,9 +7463,14 @@
       "count": 3
     }
   },
+  "app/components/workflow/nodes/_base/components/variable/var-type-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/_base/components/variable/variable-label/base/variable-label.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/_base/components/variable/variable-label/base/variable-name.tsx": {
@@ -6734,6 +7484,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/workflow-panel/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 3
     },
@@ -6761,6 +7514,9 @@
     }
   },
   "app/components/workflow/nodes/_base/components/workflow-panel/last-run/use-last-run.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -6777,6 +7533,9 @@
     }
   },
   "app/components/workflow/nodes/_base/hooks/use-one-step-run.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -6800,6 +7559,9 @@
     }
   },
   "app/components/workflow/nodes/_base/node.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -6810,7 +7572,15 @@
     }
   },
   "app/components/workflow/nodes/agent/components/model-bar.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-empty-object-type": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/agent/components/tool-icon.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6853,6 +7623,9 @@
     }
   },
   "app/components/workflow/nodes/assigner/components/operation-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -6894,6 +7667,11 @@
   },
   "app/components/workflow/nodes/code/default.ts": {
     "ts/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/code/dependency-picker.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -6993,20 +7771,30 @@
       "count": 1
     }
   },
+  "app/components/workflow/nodes/http/components/authorization/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/http/components/authorization/radio-group.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
+  "app/components/workflow/nodes/http/components/curl-panel.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    }
+  },
   "app/components/workflow/nodes/http/components/key-value/key-value-edit/index.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
-    },
     "ts/no-explicit-any": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/http/components/key-value/key-value-edit/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -7038,31 +7826,49 @@
     }
   },
   "app/components/workflow/nodes/human-input/components/button-style-dropdown.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/email-configure-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 8
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/method-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/method-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 14
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/recipient/email-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -7082,7 +7888,15 @@
       "count": 6
     }
   },
+  "app/components/workflow/nodes/human-input/components/delivery-method/recipient/member-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/human-input/components/delivery-method/test-email-sender.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 21
     },
@@ -7091,13 +7905,11 @@
     }
   },
   "app/components/workflow/nodes/human-input/components/delivery-method/upgrade-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
-    }
-  },
-  "app/components/workflow/nodes/human-input/components/form-content-preview.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 1
     }
   },
   "app/components/workflow/nodes/human-input/components/form-content.tsx": {
@@ -7127,6 +7939,11 @@
       "count": 2
     }
   },
+  "app/components/workflow/nodes/human-input/components/user-action.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/human-input/components/variable-in-markdown.tsx": {
     "react-refresh/only-export-components": {
       "count": 2
@@ -7141,10 +7958,18 @@
     }
   },
   "app/components/workflow/nodes/human-input/panel.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
     "tailwindcss/no-unnecessary-whitespace": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/if-else/components/condition-add.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7162,11 +7987,27 @@
     }
   },
   "app/components/workflow/nodes/if-else/components/condition-list/condition-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
+  "app/components/workflow/nodes/if-else/components/condition-list/condition-operator.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/if-else/components/condition-list/condition-var-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/if-else/components/condition-number-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -7175,6 +8016,9 @@
     }
   },
   "app/components/workflow/nodes/if-else/components/condition-wrap.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 2
     }
@@ -7189,6 +8033,11 @@
       "count": 5
     }
   },
+  "app/components/workflow/nodes/iteration-start/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/iteration/add-block.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
@@ -7200,15 +8049,26 @@
     }
   },
   "app/components/workflow/nodes/iteration/node.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/iteration/panel.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
     "tailwindcss/no-unnecessary-whitespace": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/iteration/use-config.ts": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7223,11 +8083,17 @@
     }
   },
   "app/components/workflow/nodes/knowledge-base/components/chunk-structure/selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/knowledge-base/components/index-method.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -7248,13 +8114,13 @@
     }
   },
   "app/components/workflow/nodes/knowledge-base/components/retrieval-setting/search-method-option.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/knowledge-base/components/retrieval-setting/top-k-and-score-threshold.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/knowledge-base/components/retrieval-setting/type.ts": {
@@ -7281,11 +8147,17 @@
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/add-condition.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/condition-list/condition-common-variable-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -7303,17 +8175,36 @@
       "count": 1
     }
   },
+  "app/components/workflow/nodes/knowledge-retrieval/components/metadata/condition-list/condition-operator.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/knowledge-retrieval/components/metadata/condition-list/condition-value-method.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/condition-list/condition-variable-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/metadata-filter/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/metadata-filter/metadata-filter-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -7324,11 +8215,17 @@
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/metadata/metadata-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/knowledge-retrieval/components/retrieval-config.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 2
     }
@@ -7367,11 +8264,17 @@
     }
   },
   "app/components/workflow/nodes/list-operator/components/filter-condition.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/list-operator/components/sub-variable-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -7393,6 +8296,9 @@
     }
   },
   "app/components/workflow/nodes/llm/components/config-prompt-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -7403,6 +8309,9 @@
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/code-editor.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -7415,7 +8324,15 @@
       "count": 1
     }
   },
+  "app/components/workflow/nodes/llm/components/json-schema-config-modal/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/json-importer.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -7424,7 +8341,7 @@
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/json-schema-config.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7437,11 +8354,17 @@
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/json-schema-generator/index.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/json-schema-generator/prompt-editor.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -7454,6 +8377,11 @@
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/visual-editor/context.tsx": {
     "react-refresh/only-export-components": {
       "count": 3
+    }
+  },
+  "app/components/workflow/nodes/llm/components/json-schema-config-modal/visual-editor/edit-card/actions.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/visual-editor/edit-card/advanced-options.tsx": {
@@ -7480,11 +8408,17 @@
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/visual-editor/edit-card/type-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/components/workflow/nodes/llm/components/json-schema-config-modal/visual-editor/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -7503,6 +8437,9 @@
     }
   },
   "app/components/workflow/nodes/llm/panel.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     }
@@ -7525,8 +8462,18 @@
       "count": 10
     }
   },
+  "app/components/workflow/nodes/loop-start/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/loop/add-block.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/loop/components/condition-add.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7544,11 +8491,27 @@
     }
   },
   "app/components/workflow/nodes/loop/components/condition-list/condition-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
+  "app/components/workflow/nodes/loop/components/condition-list/condition-operator.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/loop/components/condition-list/condition-var-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/loop/components/condition-number-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -7557,6 +8520,9 @@
     }
   },
   "app/components/workflow/nodes/loop/components/condition-wrap.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
@@ -7571,9 +8537,22 @@
       "count": 3
     }
   },
+  "app/components/workflow/nodes/loop/components/loop-variables/input-mode-selec.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/loop/components/loop-variables/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 4
+    }
+  },
+  "app/components/workflow/nodes/loop/components/loop-variables/variable-type-select.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/loop/default.ts": {
@@ -7597,12 +8576,20 @@
     }
   },
   "app/components/workflow/nodes/parameter-extractor/components/extract-parameter/update.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/parameter-extractor/default.ts": {
     "ts/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/parameter-extractor/panel.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7617,6 +8604,11 @@
   "app/components/workflow/nodes/parameter-extractor/use-single-run-form-params.ts": {
     "ts/no-explicit-any": {
       "count": 9
+    }
+  },
+  "app/components/workflow/nodes/question-classifier/components/advanced-setting.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/question-classifier/components/class-item.tsx": {
@@ -7635,6 +8627,9 @@
     }
   },
   "app/components/workflow/nodes/question-classifier/node.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -7652,6 +8647,11 @@
       "count": 8
     }
   },
+  "app/components/workflow/nodes/start/components/var-list.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/start/node.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
@@ -7666,6 +8666,9 @@
     }
   },
   "app/components/workflow/nodes/start/use-config.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -7690,12 +8693,10 @@
       "count": 5
     }
   },
-  "app/components/workflow/nodes/tool/__tests__/output-schema-utils.test.ts": {
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
   "app/components/workflow/nodes/tool/components/copy-id.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -7730,6 +8731,9 @@
     }
   },
   "app/components/workflow/nodes/tool/components/tool-form/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -7763,6 +8767,9 @@
     }
   },
   "app/components/workflow/nodes/tool/use-config.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 6
     }
@@ -7778,6 +8785,9 @@
     }
   },
   "app/components/workflow/nodes/trigger-plugin/components/trigger-form/item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -7810,14 +8820,19 @@
       "count": 1
     }
   },
-  "app/components/workflow/nodes/trigger-plugin/utils/__tests__/form-helpers.test.ts": {
-    "ts/no-explicit-any": {
-      "count": 2
-    }
-  },
   "app/components/workflow/nodes/trigger-plugin/utils/form-helpers.ts": {
     "ts/no-explicit-any": {
       "count": 7
+    }
+  },
+  "app/components/workflow/nodes/trigger-schedule/components/frequency-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/nodes/trigger-schedule/components/monthly-days-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/trigger-schedule/default.ts": {
@@ -7829,8 +8844,8 @@
     }
   },
   "app/components/workflow/nodes/trigger-webhook/components/generic-table.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 3
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/trigger-webhook/default.ts": {
@@ -7839,8 +8854,13 @@
     }
   },
   "app/components/workflow/nodes/trigger-webhook/panel.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
+    "no-restricted-imports": {
       "count": 3
+    }
+  },
+  "app/components/workflow/nodes/trigger-webhook/use-config.ts": {
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/components/workflow/nodes/trigger-webhook/utils/render-output-vars.tsx": {
@@ -7853,12 +8873,20 @@
       "count": 1
     }
   },
+  "app/components/workflow/nodes/variable-assigner/components/add-variable/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/nodes/variable-assigner/components/node-variable-item.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/nodes/variable-assigner/components/var-group-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -7887,8 +8915,31 @@
       "count": 1
     }
   },
+  "app/components/workflow/note-node/note-editor/plugins/link-editor-plugin/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/note-node/note-editor/toolbar/color-picker.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/note-node/note-editor/toolbar/command.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/note-node/note-editor/toolbar/font-size-selector.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/note-node/note-editor/toolbar/operator.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -7908,16 +8959,25 @@
     }
   },
   "app/components/workflow/operator/more-actions.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
   "app/components/workflow/operator/tip-popup.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/components/workflow/operator/zoom-in-out.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -7943,6 +9003,9 @@
     }
   },
   "app/components/workflow/panel/chat-variable-panel/components/object-value-item.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 1
     },
@@ -7972,7 +9035,15 @@
       "count": 6
     }
   },
+  "app/components/workflow/panel/chat-variable-panel/components/variable-modal-trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/panel/chat-variable-panel/components/variable-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 8
     },
@@ -7984,6 +9055,9 @@
     }
   },
   "app/components/workflow/panel/chat-variable-panel/components/variable-type-select.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     },
@@ -8002,6 +9076,9 @@
     }
   },
   "app/components/workflow/panel/debug-and-preview/conversation-variable-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 9
     },
@@ -8010,11 +9087,17 @@
     }
   },
   "app/components/workflow/panel/debug-and-preview/hooks.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 12
     }
   },
   "app/components/workflow/panel/debug-and-preview/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -8030,6 +9113,9 @@
     }
   },
   "app/components/workflow/panel/env-panel/variable-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
@@ -8037,6 +9123,11 @@
       "count": 11
     },
     "ts/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/panel/env-panel/variable-trigger.tsx": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -8065,6 +9156,11 @@
       "count": 1
     }
   },
+  "app/components/workflow/panel/version-history-panel/context-menu/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/panel/version-history-panel/context-menu/menu-item.tsx": {
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
@@ -8074,6 +9170,9 @@
     }
   },
   "app/components/workflow/panel/version-history-panel/delete-confirm-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -8097,6 +9196,9 @@
     }
   },
   "app/components/workflow/panel/version-history-panel/filter/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/no-unnecessary-whitespace": {
       "count": 1
     }
@@ -8107,6 +9209,9 @@
     }
   },
   "app/components/workflow/panel/version-history-panel/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
@@ -8117,6 +9222,9 @@
     }
   },
   "app/components/workflow/panel/version-history-panel/restore-confirm-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     },
@@ -8143,6 +9251,9 @@
     }
   },
   "app/components/workflow/run/agent-log/agent-log-nav-more.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
@@ -8168,6 +9279,9 @@
     }
   },
   "app/components/workflow/run/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 2
     },
@@ -8218,6 +9332,9 @@
     }
   },
   "app/components/workflow/run/node.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 1
     },
@@ -8356,6 +9473,9 @@
     }
   },
   "app/components/workflow/update-dsl-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
     },
@@ -8412,6 +9532,9 @@
     }
   },
   "app/components/workflow/variable-inspect/group.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -8433,6 +9556,9 @@
     }
   },
   "app/components/workflow/variable-inspect/listening.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -8449,6 +9575,9 @@
     }
   },
   "app/components/workflow/variable-inspect/right.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -8457,6 +9586,9 @@
     }
   },
   "app/components/workflow/variable-inspect/trigger.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     },
@@ -8494,6 +9626,9 @@
     }
   },
   "app/components/workflow/workflow-preview/components/nodes/base.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 3
     },
@@ -8506,17 +9641,36 @@
       "count": 1
     }
   },
+  "app/components/workflow/workflow-preview/components/nodes/iteration-start/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "app/components/workflow/workflow-preview/components/nodes/loop-start/index.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/components/workflow/workflow-preview/components/zoom-in-out.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 2
     }
   },
   "app/education-apply/education-apply-page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 9
     }
   },
   "app/education-apply/expire-notice-modal.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -8535,6 +9689,9 @@
     }
   },
   "app/education-apply/search-input.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     },
@@ -8555,12 +9712,20 @@
       "count": 5
     }
   },
+  "app/forgot-password/ChangePasswordForm.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/forgot-password/ForgotPasswordForm.spec.tsx": {
     "ts/no-explicit-any": {
       "count": 5
     }
   },
   "app/init/InitPasswordPopup.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 1
     }
@@ -8570,7 +9735,15 @@
       "count": 7
     }
   },
+  "app/layout.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/reset-password/check-code/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -8584,36 +9757,55 @@
     }
   },
   "app/reset-password/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/reset-password/set-password/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 6
     }
   },
+  "app/signin/_header.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/signin/check-code/page.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 4
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/signin/components/mail-and-code-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 1
     }
   },
   "app/signin/components/mail-and-password-auth.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 2
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
+  "app/signin/components/sso-auth.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
   "app/signin/invite-settings/page.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 7
+    "no-restricted-imports": {
+      "count": 2
     }
   },
   "app/signin/layout.tsx": {
@@ -8625,11 +9817,14 @@
     }
   },
   "app/signin/normal-form.tsx": {
-    "tailwindcss/enforce-consistent-class-order": {
-      "count": 20
+    "no-restricted-imports": {
+      "count": 1
     }
   },
   "app/signin/one-more-step.tsx": {
+    "no-restricted-imports": {
+      "count": 3
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 7
     },
@@ -8638,11 +9833,17 @@
     }
   },
   "app/signup/check-code/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
   },
   "app/signup/components/input-mail.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 4
     }
@@ -8661,26 +9862,11 @@
     }
   },
   "app/signup/set-password/page.tsx": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "tailwindcss/enforce-consistent-class-order": {
       "count": 5
-    }
-  },
-  "context/app-context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
-    },
-    "ts/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "context/datasets-context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "context/event-emitter.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
     }
   },
   "context/external-api-panel-context.tsx": {
@@ -8703,8 +9889,8 @@
       "count": 3
     }
   },
-  "context/mitt-context.tsx": {
-    "react-refresh/only-export-components": {
+  "context/modal-context-provider.tsx": {
+    "ts/no-explicit-any": {
       "count": 3
     }
   },
@@ -8713,28 +9899,20 @@
       "count": 3
     }
   },
-  "context/modal-context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
-    },
+  "context/modal-context.ts": {
     "ts/no-explicit-any": {
-      "count": 5
+      "count": 2
     }
   },
-  "context/provider-context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 3
+  "context/provider-context-provider.tsx": {
+    "no-restricted-imports": {
+      "count": 1
     },
     "ts/no-explicit-any": {
       "count": 1
     }
   },
   "context/web-app-context.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "context/workspace-context.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
     }
@@ -8749,6 +9927,11 @@
       "count": 5
     },
     "ts/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "hooks/use-import-dsl.ts": {
+    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -8773,16 +9956,14 @@
     }
   },
   "hooks/use-pay.tsx": {
+    "no-restricted-imports": {
+      "count": 2
+    },
     "react-hooks-extra/no-direct-set-state-in-use-effect": {
       "count": 4
     },
     "react-refresh/only-export-components": {
       "count": 3
-    }
-  },
-  "i18n-config/README.md": {
-    "no-irregular-whitespace": {
-      "count": 1
     }
   },
   "i18n/de-DE/billing.json": {
@@ -8878,11 +10059,6 @@
       "count": 6
     }
   },
-  "scripts/optimize-standalone.js": {
-    "unused-imports/no-unused-vars": {
-      "count": 2
-    }
-  },
   "service/annotation.ts": {
     "ts/no-explicit-any": {
       "count": 4
@@ -8894,6 +10070,9 @@
     }
   },
   "service/base.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "ts/no-explicit-any": {
       "count": 3
     }
@@ -8914,6 +10093,9 @@
     }
   },
   "service/fetch.ts": {
+    "no-restricted-imports": {
+      "count": 1
+    },
     "regexp/no-unused-capturing-group": {
       "count": 1
     },
