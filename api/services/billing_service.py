@@ -333,8 +333,7 @@ class BillingService:
                 if cached_value:
                     try:
                         # Redis returns bytes; validate_json accepts both bytes and str
-                        json_data = cached_value.decode("utf-8") if isinstance(cached_value, bytes) else cached_value
-                        subscription_plan = subscription_adapter.validate_json(json_data)
+                        subscription_plan = subscription_adapter.validate_json(cached_value)
                         tenant_plans[tenant_id] = subscription_plan
                     except Exception:
                         logger.exception(
