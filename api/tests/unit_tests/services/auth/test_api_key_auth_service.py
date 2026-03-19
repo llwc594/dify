@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 from unittest.mock import Mock, patch
 
 import pytest
@@ -68,7 +69,16 @@ class TestApiKeyAuthService:
         # Mock successful auth validation
         mock_auth_instance = Mock()
         mock_auth_instance.validate_credentials.return_value = True
-        mock_factory.return_value = mock_auth_instance
+        captured_provider = None
+        captured_credentials = None
+
+        def factory_side_effect(provider, credentials):
+            nonlocal captured_provider, captured_credentials
+            captured_provider = provider
+            captured_credentials = deepcopy(credentials)
+            return mock_auth_instance
+
+        mock_factory.side_effect = factory_side_effect
 
         # Mock encryption
         encrypted_key = "encrypted_test_key_123"
@@ -77,11 +87,14 @@ class TestApiKeyAuthService:
         # Mock database operations
         mock_session.add = Mock()
         mock_session.commit = Mock()
+        expected_credentials = deepcopy(self.mock_credentials)
 
         ApiKeyAuthService.create_provider_auth(self.tenant_id, self.mock_args)
 
         # Verify factory class calls
-        mock_factory.assert_called_once_with(self.provider, self.mock_credentials)
+        assert mock_factory.call_count == 1
+        assert captured_provider == self.provider
+        assert captured_credentials == expected_credentials
         mock_auth_instance.validate_credentials.assert_called_once()
 
         # Verify encryption calls
