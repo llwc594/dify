@@ -153,7 +153,7 @@ class ConversationServiceIntegrationTestDataFactory:
             provider_response_latency=0,
             total_price=Decimal(0),
             currency="USD",
-            status=TenantStatus.NORMAL,
+            status=MessageStatus.NORMAL,
             invoke_from=InvokeFrom.WEB_APP.value,
             from_source="api" if isinstance(user, EndUser) else "console",
             from_end_user_id=user.id if isinstance(user, EndUser) else None,
