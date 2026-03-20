@@ -123,7 +123,7 @@ def _create_message(
         message_price_unit=0.001,
         answer_price_unit=0.001,
         currency="USD",
-        status=ConversationStatus.NORMAL,
+        status=MessageStatus.NORMAL,
         from_source=CreatorUserRole.ACCOUNT,
         from_account_id=account_id,
         workflow_run_id=workflow_run_id,
