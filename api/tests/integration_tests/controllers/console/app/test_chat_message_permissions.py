@@ -165,7 +165,7 @@ class TestChatMessageApiPermissions:
             agent_thoughts=[],
             message_files=[],
             message_metadata_dict={},
-            status=TenantStatus.NORMAL,
+            status=MessageStatus.NORMAL,
             error="",
             parent_message_id=None,
         )
