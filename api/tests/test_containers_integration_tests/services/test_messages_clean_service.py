@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 
 from enums.cloud_plan import CloudPlan
 from extensions.ext_redis import redis_client
+from models.account import Account, AccountStatus, Tenant, TenantAccountJoin, TenantAccountRole, TenantStatus
+from models.enums import DataSourceType
 from models.account import Account, Tenant, TenantAccountJoin, TenantAccountRole
 from models.enums import DataSourceType, FeedbackFromSource, FeedbackRating, MessageChainType, MessageFileBelongsTo
 from models.model import (
@@ -32,6 +34,7 @@ from services.retention.conversation.messages_clean_policy import (
     create_message_clean_policy,
 )
 from services.retention.conversation.messages_clean_service import MessagesCleanService
+from models.enums import ConversationStatus
 
 
 class TestMessagesCleanServiceIntegration:
@@ -109,7 +112,7 @@ class TestMessagesCleanServiceIntegration:
             email=fake.email(),
             name=fake.name(),
             interface_language="en-US",
-            status="active",
+            status=AccountStatus.ACTIVE,
         )
         db_session_with_containers.add(account)
         db_session_with_containers.flush()
@@ -117,7 +120,7 @@ class TestMessagesCleanServiceIntegration:
         tenant = Tenant(
             name=fake.company(),
             plan=str(plan),
-            status="normal",
+            status=TenantStatus.NORMAL,
         )
         db_session_with_containers.add(tenant)
         db_session_with_containers.flush()
@@ -165,7 +168,7 @@ class TestMessagesCleanServiceIntegration:
             mode="chat",
             name="Test conversation",
             inputs={},
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source=FeedbackFromSource.USER,
             from_end_user_id=str(uuid.uuid4()),
         )

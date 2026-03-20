@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 from sqlalchemy.orm import Session
 
+from models.account import Account, Tenant, TenantAccountJoin, TenantAccountRole, AccountStatus, TenantStatus
 from models.account import Account, Tenant, TenantAccountJoin, TenantAccountRole
 from models.enums import FeedbackFromSource, FeedbackRating
 from models.model import (
@@ -22,6 +23,7 @@ from models.model import (
 )
 from models.web import SavedMessage
 from services.retention.conversation.message_export_service import AppMessageExportService, AppMessageExportStats
+from models.enums import ConversationStatus
 
 
 class TestAppMessageExportServiceIntegration:
@@ -50,12 +52,12 @@ class TestAppMessageExportServiceIntegration:
             email=f"test-{uuid.uuid4()}@example.com",
             name="tester",
             interface_language="en-US",
-            status="active",
+            status=AccountStatus.ACTIVE,
         )
         session.add(account)
         session.flush()
 
-        tenant = Tenant(name=f"tenant-{uuid.uuid4()}", status="normal")
+        tenant = Tenant(name=f"tenant-{uuid.uuid4()}", status=TenantStatus.NORMAL)
         session.add(tenant)
         session.flush()
 
@@ -93,7 +95,7 @@ class TestAppMessageExportServiceIntegration:
             mode="chat",
             name="conv",
             inputs={"seed": 1},
-            status="normal",
+            status=ConversationStatus.NORMAL,
             from_source="api",
             from_end_user_id=str(uuid.uuid4()),
         )
