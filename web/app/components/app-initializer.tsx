@@ -25,11 +25,11 @@ export const AppInitializer = ({
   const searchParams = useSearchParams()
   // Tokens are now stored in cookies, no need to check localStorage
   const pathname = usePathname()
-  const [init, setInit] = useState(false)
   const [oauthNewUser] = useQueryState(
     'oauth_new_user',
     parseAsBoolean.withOptions({ history: 'replace' }),
   )
+  const [isReady, setIsReady] = useState(false)
   const isSetupFinished = useCallback(async () => {
     try {
       const setUpStatus = await fetchSetupStatusWithCache()
@@ -90,7 +90,8 @@ export const AppInitializer = ({
           return
         }
 
-        setInit(true)
+        // Initialization completed without redirects; safe to render children
+        setIsReady(true)
       }
       catch {
         router.replace('/signin')
@@ -98,5 +99,8 @@ export const AppInitializer = ({
     })()
   }, [isSetupFinished, router, pathname, searchParams, oauthNewUser])
 
-  return init ? children : null
+  if (!isReady)
+    return null
+
+  return children
 }
