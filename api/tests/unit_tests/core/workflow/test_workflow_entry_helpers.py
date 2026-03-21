@@ -38,45 +38,62 @@ class TestWorkflowChildEngineBuilder:
 
     def test_build_child_engine_raises_when_root_node_is_missing(self):
         builder = workflow_entry._WorkflowChildEngineBuilder()
+        graph_init_params = SimpleNamespace(graph_config={"nodes": []})
+        parent_graph_runtime_state = SimpleNamespace(
+            execution_context=sentinel.execution_context,
+            variable_pool=sentinel.variable_pool,
+        )
 
         with patch.object(workflow_entry, "DifyNodeFactory", return_value=sentinel.factory):
             with pytest.raises(ChildGraphNotFoundError, match="child graph root node 'missing' not found"):
                 builder.build_child_engine(
                     workflow_id="workflow-id",
-                    graph_init_params=sentinel.graph_init_params,
-                    graph_runtime_state=sentinel.graph_runtime_state,
-                    graph_config={"nodes": []},
+                    graph_init_params=graph_init_params,
+                    parent_graph_runtime_state=parent_graph_runtime_state,
                     root_node_id="missing",
                 )
 
-    def test_build_child_engine_constructs_graph_engine_and_layers(self):
+    def test_build_child_engine_constructs_graph_engine_without_layers(self):
         builder = workflow_entry._WorkflowChildEngineBuilder()
+        graph_init_params = SimpleNamespace(graph_config={"nodes": [{"id": "root"}]})
+        parent_graph_runtime_state = SimpleNamespace(
+            execution_context=sentinel.execution_context,
+            variable_pool=sentinel.parent_variable_pool,
+        )
         child_graph = sentinel.child_graph
+        child_graph_runtime_state = sentinel.child_graph_runtime_state
         child_engine = MagicMock()
-        quota_layer = sentinel.quota_layer
-        additional_layers = [sentinel.layer_one, sentinel.layer_two]
 
         with (
+            patch.object(workflow_entry.time, "perf_counter", return_value=123.0),
+            patch.object(
+                workflow_entry,
+                "GraphRuntimeState",
+                return_value=child_graph_runtime_state,
+            ) as graph_runtime_state_cls,
             patch.object(workflow_entry, "DifyNodeFactory", return_value=sentinel.factory) as dify_node_factory,
             patch.object(workflow_entry.Graph, "init", return_value=child_graph) as graph_init,
             patch.object(workflow_entry, "GraphEngine", return_value=child_engine) as graph_engine_cls,
             patch.object(workflow_entry, "GraphEngineConfig", return_value=sentinel.graph_engine_config),
             patch.object(workflow_entry, "InMemoryChannel", return_value=sentinel.command_channel),
-            patch.object(workflow_entry, "LLMQuotaLayer", return_value=quota_layer),
         ):
             result = builder.build_child_engine(
                 workflow_id="workflow-id",
-                graph_init_params=sentinel.graph_init_params,
-                graph_runtime_state=sentinel.graph_runtime_state,
-                graph_config={"nodes": [{"id": "root"}]},
+                graph_init_params=graph_init_params,
+                parent_graph_runtime_state=parent_graph_runtime_state,
                 root_node_id="root",
-                layers=additional_layers,
+                variable_pool=sentinel.child_variable_pool,
             )
 
         assert result is child_engine
+        graph_runtime_state_cls.assert_called_once_with(
+            variable_pool=sentinel.child_variable_pool,
+            start_at=123.0,
+            execution_context=sentinel.execution_context,
+        )
         dify_node_factory.assert_called_once_with(
-            graph_init_params=sentinel.graph_init_params,
-            graph_runtime_state=sentinel.graph_runtime_state,
+            graph_init_params=graph_init_params,
+            graph_runtime_state=child_graph_runtime_state,
         )
         graph_init.assert_called_once_with(
             graph_config={"nodes": [{"id": "root"}]},
@@ -86,16 +103,12 @@ class TestWorkflowChildEngineBuilder:
         graph_engine_cls.assert_called_once_with(
             workflow_id="workflow-id",
             graph=child_graph,
-            graph_runtime_state=sentinel.graph_runtime_state,
+            graph_runtime_state=child_graph_runtime_state,
             command_channel=sentinel.command_channel,
             config=sentinel.graph_engine_config,
             child_engine_builder=builder,
         )
-        assert child_engine.layer.call_args_list == [
-            ((quota_layer,), {}),
-            ((sentinel.layer_one,), {}),
-            ((sentinel.layer_two,), {}),
-        ]
+        child_engine.layer.assert_not_called()
 
 
 class TestWorkflowEntryInit:
@@ -119,6 +132,7 @@ class TestWorkflowEntryInit:
 
     def test_applies_debug_and_observability_layers(self):
         graph_engine = MagicMock()
+        graph_runtime_state = SimpleNamespace(execution_context=None)
         debug_layer = sentinel.debug_layer
         execution_limits_layer = sentinel.execution_limits_layer
         llm_quota_layer = sentinel.llm_quota_layer
@@ -128,6 +142,7 @@ class TestWorkflowEntryInit:
             patch.object(workflow_entry.dify_config, "DEBUG", True),
             patch.object(workflow_entry.dify_config, "ENABLE_OTEL", False),
             patch.object(workflow_entry, "is_instrument_flag_enabled", return_value=True),
+            patch.object(workflow_entry, "capture_current_context", return_value=sentinel.execution_context),
             patch.object(workflow_entry, "GraphEngine", return_value=graph_engine) as graph_engine_cls,
             patch.object(workflow_entry, "GraphEngineConfig", return_value=sentinel.graph_engine_config),
             patch.object(workflow_entry, "InMemoryChannel", return_value=sentinel.command_channel),
@@ -151,7 +166,7 @@ class TestWorkflowEntryInit:
                 invoke_from=InvokeFrom.DEBUGGER,
                 call_depth=0,
                 variable_pool=sentinel.variable_pool,
-                graph_runtime_state=sentinel.graph_runtime_state,
+                graph_runtime_state=graph_runtime_state,
                 command_channel=None,
             )
 
@@ -159,11 +174,12 @@ class TestWorkflowEntryInit:
         graph_engine_cls.assert_called_once_with(
             workflow_id="workflow-id-123456",
             graph=sentinel.graph,
-            graph_runtime_state=sentinel.graph_runtime_state,
+            graph_runtime_state=graph_runtime_state,
             command_channel=sentinel.command_channel,
             config=sentinel.graph_engine_config,
             child_engine_builder=entry._child_engine_builder,
         )
+        assert graph_runtime_state.execution_context is sentinel.execution_context
         debug_logging_layer.assert_called_once_with(
             level="DEBUG",
             include_inputs=True,
@@ -224,6 +240,7 @@ class TestWorkflowEntrySingleStepRun:
             patch.object(workflow_entry, "build_dify_run_context", return_value={"_dify": "context"}),
             patch.object(workflow_entry.time, "perf_counter", return_value=123.0),
             patch.object(workflow_entry, "DifyNodeFactory") as dify_node_factory,
+            patch.object(workflow_entry, "add_node_inputs_to_pool") as add_node_inputs_to_pool,
             patch.object(workflow_entry, "load_into_variable_pool") as load_into_variable_pool,
             patch.object(
                 workflow_entry.WorkflowEntry,
@@ -260,6 +277,11 @@ class TestWorkflowEntrySingleStepRun:
             variable_mapping={},
             user_inputs={"question": "hello"},
         )
+        add_node_inputs_to_pool.assert_called_once_with(
+            sentinel.variable_pool,
+            node_id="node-id",
+            inputs={"question": "hello"},
+        )
         mapping_user_inputs_to_variable_pool.assert_called_once_with(
             variable_mapping={},
             user_inputs={"question": "hello"},
@@ -286,6 +308,7 @@ class TestWorkflowEntrySingleStepRun:
             patch.object(workflow_entry, "build_dify_run_context", return_value={"_dify": "context"}),
             patch.object(workflow_entry.time, "perf_counter", return_value=123.0),
             patch.object(workflow_entry, "DifyNodeFactory") as dify_node_factory,
+            patch.object(workflow_entry, "add_node_inputs_to_pool") as add_node_inputs_to_pool,
             patch.object(workflow_entry, "load_into_variable_pool") as load_into_variable_pool,
             patch.object(
                 workflow_entry.WorkflowEntry,
@@ -317,6 +340,11 @@ class TestWorkflowEntrySingleStepRun:
         assert node.id == "node-id"
         assert list(generator) == ["event"]
         load_into_variable_pool.assert_called_once()
+        add_node_inputs_to_pool.assert_called_once_with(
+            sentinel.variable_pool,
+            node_id="node-id",
+            inputs={"question": "hello"},
+        )
         mapping_user_inputs_to_variable_pool.assert_not_called()
 
     def test_wraps_traced_node_run_failures(self):
@@ -339,6 +367,7 @@ class TestWorkflowEntrySingleStepRun:
             patch.object(workflow_entry, "build_dify_run_context", return_value={"_dify": "context"}),
             patch.object(workflow_entry.time, "perf_counter", return_value=123.0),
             patch.object(workflow_entry, "DifyNodeFactory") as dify_node_factory,
+            patch.object(workflow_entry, "add_node_inputs_to_pool"),
             patch.object(workflow_entry, "load_into_variable_pool"),
             patch.object(workflow_entry.WorkflowEntry, "mapping_user_inputs_to_variable_pool"),
             patch.object(
@@ -438,8 +467,9 @@ class TestWorkflowEntryHelpers:
         )
 
         with (
-            patch.object(workflow_entry.SystemVariable, "default", return_value=sentinel.system_variables),
+            patch.object(workflow_entry, "default_system_variables", return_value=sentinel.system_variables),
             patch.object(workflow_entry, "VariablePool", return_value=sentinel.variable_pool) as variable_pool_cls,
+            patch.object(workflow_entry, "add_variables_to_pool") as add_variables_to_pool,
             patch.object(
                 workflow_entry, "GraphInitParams", return_value=sentinel.graph_init_params
             ) as graph_init_params,
@@ -469,11 +499,8 @@ class TestWorkflowEntryHelpers:
 
         assert node.id == "node-id"
         assert list(generator) == ["event"]
-        variable_pool_cls.assert_called_once_with(
-            system_variables=sentinel.system_variables,
-            user_inputs={},
-            environment_variables=[],
-        )
+        variable_pool_cls.assert_called_once_with()
+        add_variables_to_pool.assert_called_once_with(sentinel.variable_pool, sentinel.system_variables)
         build_dify_run_context.assert_called_once_with(
             tenant_id="tenant-id",
             app_id="",
@@ -524,8 +551,9 @@ class TestWorkflowEntryHelpers:
         )
 
         with (
-            patch.object(workflow_entry.SystemVariable, "default", return_value=sentinel.system_variables),
+            patch.object(workflow_entry, "default_system_variables", return_value=sentinel.system_variables),
             patch.object(workflow_entry, "VariablePool", return_value=sentinel.variable_pool),
+            patch.object(workflow_entry, "add_variables_to_pool"),
             patch.object(workflow_entry, "GraphInitParams", return_value=sentinel.graph_init_params),
             patch.object(workflow_entry, "GraphRuntimeState", return_value=sentinel.graph_runtime_state),
             patch.object(workflow_entry, "build_dify_run_context", return_value={"_dify": "context"}),
@@ -548,7 +576,6 @@ class TestWorkflowEntryHelpers:
 
     def test_handle_special_values_serializes_nested_files(self):
         file = File(
-            tenant_id="tenant-id",
             type=FileType.IMAGE,
             transfer_method=FileTransferMethod.REMOTE_URL,
             remote_url="https://example.com/image.png",

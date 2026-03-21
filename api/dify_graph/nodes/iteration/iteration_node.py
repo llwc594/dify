@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, NewType, cast
 
 from typing_extensions import TypeIs
 
-from dify_graph.constants import CONVERSATION_VARIABLE_NODE_ID
 from dify_graph.entities.graph_config import NodeConfigDictAdapter
 from dify_graph.enums import (
     BuiltinNodeTypes,
@@ -36,8 +35,6 @@ from dify_graph.nodes.iteration.entities import ErrorHandleMode, IterationNodeDa
 from dify_graph.runtime import VariablePool
 from dify_graph.variables import IntegerVariable, NoneSegment
 from dify_graph.variables.segments import ArrayAnySegment, ArraySegment
-from dify_graph.variables.variables import Variable
-from libs.datetime_utils import naive_utc_now
 
 from .exc import (
     InvalidIteratorValueError,
@@ -49,7 +46,6 @@ from .exc import (
 )
 
 if TYPE_CHECKING:
-    from dify_graph.context import IExecutionContext
     from dify_graph.graph_engine import GraphEngine
 
 logger = logging.getLogger(__name__)
@@ -93,7 +89,7 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
 
         self._validate_start_node()
 
-        started_at = naive_utc_now()
+        started_at = datetime.now(UTC).replace(tzinfo=None)
         iter_run_map: dict[str, float] = {}
         outputs: list[object] = []
         usage_accumulator = [LLMUsage.empty_usage()]
@@ -205,13 +201,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
                     graph_engine=graph_engine,
                 )
 
-                # Sync conversation variables after each iteration completes
-                self._sync_conversation_variables_from_snapshot(
-                    self._extract_conversation_variable_snapshot(
-                        variable_pool=graph_engine.graph_runtime_state.variable_pool
-                    )
-                )
-
                 # Accumulate usage from this iteration
                 usage_accumulator[0] = self._merge_usage(
                     usage_accumulator[0], graph_engine.graph_runtime_state.llm_usage
@@ -239,7 +228,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
                         float,
                         list[GraphNodeEventBase],
                         object | None,
-                        dict[str, Variable],
                         LLMUsage,
                     ]
                 ],
@@ -251,7 +239,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
                     self._execute_single_iteration_parallel,
                     index=index,
                     item=item,
-                    execution_context=self._capture_execution_context(),
                 )
                 future_to_index[future] = index
 
@@ -264,7 +251,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
                         iteration_duration,
                         events,
                         output_value,
-                        conversation_snapshot,
                         iteration_usage,
                     ) = result
 
@@ -279,9 +265,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
                     iter_run_map[str(index)] = iteration_duration
 
                     usage_accumulator[0] = self._merge_usage(usage_accumulator[0], iteration_usage)
-
-                    # Sync conversation variables after iteration completion
-                    self._sync_conversation_variables_from_snapshot(conversation_snapshot)
 
                 except Exception as e:
                     # Handle errors based on error_handle_mode
@@ -305,44 +288,32 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
         self,
         index: int,
         item: object,
-        execution_context: "IExecutionContext",
-    ) -> tuple[float, list[GraphNodeEventBase], object | None, dict[str, Variable], LLMUsage]:
+    ) -> tuple[float, list[GraphNodeEventBase], object | None, LLMUsage]:
         """Execute a single iteration in parallel mode and return results."""
-        with execution_context:
-            iter_start_at = datetime.now(UTC).replace(tzinfo=None)
-            events: list[GraphNodeEventBase] = []
-            outputs_temp: list[object] = []
+        iter_start_at = datetime.now(UTC).replace(tzinfo=None)
+        events: list[GraphNodeEventBase] = []
+        outputs_temp: list[object] = []
 
-            graph_engine = self._create_graph_engine(index, item)
+        graph_engine = self._create_graph_engine(index, item)
 
-            # Collect events instead of yielding them directly
-            for event in self._run_single_iter(
-                variable_pool=graph_engine.graph_runtime_state.variable_pool,
-                outputs=outputs_temp,
-                graph_engine=graph_engine,
-            ):
-                events.append(event)
+        # Collect events instead of yielding them directly
+        for event in self._run_single_iter(
+            variable_pool=graph_engine.graph_runtime_state.variable_pool,
+            outputs=outputs_temp,
+            graph_engine=graph_engine,
+        ):
+            events.append(event)
 
-            # Get the output value from the temporary outputs list
-            output_value = outputs_temp[0] if outputs_temp else None
-            conversation_snapshot = self._extract_conversation_variable_snapshot(
-                variable_pool=graph_engine.graph_runtime_state.variable_pool
-            )
-            iteration_duration = (datetime.now(UTC).replace(tzinfo=None) - iter_start_at).total_seconds()
+        # Get the output value from the temporary outputs list
+        output_value = outputs_temp[0] if outputs_temp else None
+        iteration_duration = (datetime.now(UTC).replace(tzinfo=None) - iter_start_at).total_seconds()
 
-            return (
-                iteration_duration,
-                events,
-                output_value,
-                conversation_snapshot,
-                graph_engine.graph_runtime_state.llm_usage,
-            )
-
-    def _capture_execution_context(self) -> "IExecutionContext":
-        """Capture current execution context for parallel iterations."""
-        from dify_graph.context import capture_current_context
-
-        return capture_current_context()
+        return (
+            iteration_duration,
+            events,
+            output_value,
+            graph_engine.graph_runtime_state.llm_usage,
+        )
 
     def _handle_iteration_success(
         self,
@@ -516,23 +487,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
 
         return variable_mapping
 
-    def _extract_conversation_variable_snapshot(self, *, variable_pool: VariablePool) -> dict[str, Variable]:
-        conversation_variables = variable_pool.variable_dictionary.get(CONVERSATION_VARIABLE_NODE_ID, {})
-        return {name: variable.model_copy(deep=True) for name, variable in conversation_variables.items()}
-
-    def _sync_conversation_variables_from_snapshot(self, snapshot: dict[str, Variable]) -> None:
-        parent_pool = self.graph_runtime_state.variable_pool
-        parent_conversations = parent_pool.variable_dictionary.get(CONVERSATION_VARIABLE_NODE_ID, {})
-
-        current_keys = set(parent_conversations.keys())
-        snapshot_keys = set(snapshot.keys())
-
-        for removed_key in current_keys - snapshot_keys:
-            parent_pool.remove((CONVERSATION_VARIABLE_NODE_ID, removed_key))
-
-        for name, variable in snapshot.items():
-            parent_pool.add((CONVERSATION_VARIABLE_NODE_ID, name), variable)
-
     def _append_iteration_info_to_event(
         self,
         event: GraphNodeEventBase,
@@ -587,7 +541,7 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
 
     def _create_graph_engine(self, index: int, item: object):
         from dify_graph.entities import GraphInitParams
-        from dify_graph.runtime import ChildGraphNotFoundError, GraphRuntimeState
+        from dify_graph.runtime import ChildGraphNotFoundError
 
         # Create GraphInitParams for child graph execution.
         graph_init_params = GraphInitParams(
@@ -602,14 +556,6 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
         # append iteration variable (item, index) to variable pool
         variable_pool_copy.add([self._node_id, "index"], index)
         variable_pool_copy.add([self._node_id, "item"], item)
-
-        # Create a new GraphRuntimeState for this iteration
-        graph_runtime_state_copy = GraphRuntimeState(
-            variable_pool=variable_pool_copy,
-            start_at=self.graph_runtime_state.start_at,
-            total_tokens=0,
-            node_run_steps=0,
-        )
         root_node_id = self.node_data.start_node_id
         if root_node_id is None:
             raise StartNodeIdNotFoundError(f"field start_node_id in iteration {self._node_id} not found")
@@ -618,9 +564,8 @@ class IterationNode(LLMUsageTrackingMixin, Node[IterationNodeData]):
             return self.graph_runtime_state.create_child_engine(
                 workflow_id=self.workflow_id,
                 graph_init_params=graph_init_params,
-                graph_runtime_state=graph_runtime_state_copy,
-                graph_config=self.graph_config,
                 root_node_id=root_node_id,
+                variable_pool=variable_pool_copy,
             )
         except ChildGraphNotFoundError as exc:
             raise IterationGraphNotFoundError("iteration graph not found") from exc

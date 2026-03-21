@@ -1,15 +1,22 @@
 import logging
 import time
 from collections.abc import Generator, Mapping, Sequence
-from typing import Any, cast
+from typing import Any
 
 from configs import dify_config
+from context import capture_current_context
 from core.app.apps.exc import GenerateTaskStoppedError
 from core.app.entities.app_invoke_entities import InvokeFrom, UserFrom, build_dify_run_context
+from core.app.file_access import DatabaseFileAccessController
 from core.app.workflow.layers.llm_quota import LLMQuotaLayer
 from core.app.workflow.layers.observability import ObservabilityLayer
-from core.workflow.node_factory import DifyNodeFactory, resolve_workflow_node_class
-from dify_graph.constants import ENVIRONMENT_VARIABLE_NODE_ID
+from core.workflow.node_factory import DifyNodeFactory, is_start_node_type, resolve_workflow_node_class
+from core.workflow.system_variables import (
+    default_system_variables,
+    inject_default_system_variable_mappings,
+)
+from core.workflow.variable_pool_initializer import add_node_inputs_to_pool, add_variables_to_pool
+from core.workflow.variable_prefixes import ENVIRONMENT_VARIABLE_NODE_ID
 from dify_graph.entities import GraphInitParams
 from dify_graph.entities.graph_config import NodeConfigDictAdapter
 from dify_graph.errors import WorkflowNodeRunFailedError
@@ -18,19 +25,18 @@ from dify_graph.graph import Graph
 from dify_graph.graph_engine import GraphEngine, GraphEngineConfig
 from dify_graph.graph_engine.command_channels import InMemoryChannel
 from dify_graph.graph_engine.layers import DebugLoggingLayer, ExecutionLimitsLayer
-from dify_graph.graph_engine.layers.base import GraphEngineLayer
 from dify_graph.graph_engine.protocols.command_channel import CommandChannel
 from dify_graph.graph_events import GraphEngineEvent, GraphNodeEventBase, GraphRunFailedEvent
 from dify_graph.nodes import BuiltinNodeTypes
 from dify_graph.nodes.base.node import Node
 from dify_graph.runtime import ChildGraphNotFoundError, GraphRuntimeState, VariablePool
-from dify_graph.system_variable import SystemVariable
 from dify_graph.variable_loader import DUMMY_VARIABLE_LOADER, VariableLoader, load_into_variable_pool
 from extensions.otel.runtime import is_instrument_flag_enabled
 from factories import file_factory
 from models.workflow import Workflow
 
 logger = logging.getLogger(__name__)
+_file_access_controller = DatabaseFileAccessController()
 
 
 class _WorkflowChildEngineBuilder:
@@ -59,16 +65,22 @@ class _WorkflowChildEngineBuilder:
         *,
         workflow_id: str,
         graph_init_params: GraphInitParams,
-        graph_runtime_state: GraphRuntimeState,
-        graph_config: Mapping[str, Any],
+        parent_graph_runtime_state: GraphRuntimeState,
         root_node_id: str,
-        layers: Sequence[object] = (),
+        variable_pool: VariablePool | None = None,
     ) -> GraphEngine:
+        """Build a child engine with a fresh runtime state and no inherited layers."""
+        child_graph_runtime_state = GraphRuntimeState(
+            variable_pool=variable_pool if variable_pool is not None else parent_graph_runtime_state.variable_pool,
+            start_at=time.perf_counter(),
+            execution_context=parent_graph_runtime_state.execution_context,
+        )
         node_factory = DifyNodeFactory(
             graph_init_params=graph_init_params,
-            graph_runtime_state=graph_runtime_state,
+            graph_runtime_state=child_graph_runtime_state,
         )
 
+        graph_config = graph_init_params.graph_config
         has_root_node = self._has_node_id(graph_config=graph_config, node_id=root_node_id)
         if has_root_node is False:
             raise ChildGraphNotFoundError(f"child graph root node '{root_node_id}' not found")
@@ -79,17 +91,16 @@ class _WorkflowChildEngineBuilder:
             root_node_id=root_node_id,
         )
 
+        command_channel = InMemoryChannel()
+        config = GraphEngineConfig()
         child_engine = GraphEngine(
             workflow_id=workflow_id,
             graph=child_graph,
-            graph_runtime_state=graph_runtime_state,
-            command_channel=InMemoryChannel(),
-            config=GraphEngineConfig(),
+            graph_runtime_state=child_graph_runtime_state,
+            command_channel=command_channel,
+            config=config,
             child_engine_builder=self,
         )
-        child_engine.layer(LLMQuotaLayer())
-        for layer in layers:
-            child_engine.layer(cast(GraphEngineLayer, layer))
         return child_engine
 
 
@@ -136,6 +147,8 @@ class WorkflowEntry:
             command_channel = InMemoryChannel()
 
         self.command_channel = command_channel
+        execution_context = capture_current_context()
+        graph_runtime_state.execution_context = execution_context
         self._child_engine_builder = _WorkflowChildEngineBuilder()
         self.graph_engine = GraphEngine(
             workflow_id=workflow_id,
@@ -226,7 +239,14 @@ class WorkflowEntry:
             ),
             call_depth=0,
         )
-        graph_runtime_state = GraphRuntimeState(variable_pool=variable_pool, start_at=time.perf_counter())
+        graph_runtime_state = GraphRuntimeState(
+            variable_pool=variable_pool,
+            start_at=time.perf_counter(),
+            execution_context=capture_current_context(),
+        )
+
+        if is_start_node_type(node_type):
+            add_node_inputs_to_pool(variable_pool, node_id=node_id, inputs=user_inputs)
 
         # init workflow run state
         node_factory = DifyNodeFactory(
@@ -243,6 +263,12 @@ class WorkflowEntry:
             )
         except NotImplementedError:
             variable_mapping = {}
+        variable_mapping = inject_default_system_variable_mappings(
+            node_id=node_id,
+            node_type=node_type,
+            node_data=node_config_data,
+            variable_mapping=variable_mapping,
+        )
 
         # Loading missing variable from draft var here, and set it into
         # variable_pool.
@@ -347,11 +373,8 @@ class WorkflowEntry:
             raise ValueError(f"Node class not found for node type {node_type}")
 
         # init variable pool
-        variable_pool = VariablePool(
-            system_variables=SystemVariable.default(),
-            user_inputs={},
-            environment_variables=[],
-        )
+        variable_pool = VariablePool()
+        add_variables_to_pool(variable_pool, default_system_variables())
 
         # init graph init params and runtime state
         graph_init_params = GraphInitParams(
@@ -366,7 +389,11 @@ class WorkflowEntry:
             ),
             call_depth=0,
         )
-        graph_runtime_state = GraphRuntimeState(variable_pool=variable_pool, start_at=time.perf_counter())
+        graph_runtime_state = GraphRuntimeState(
+            variable_pool=variable_pool,
+            start_at=time.perf_counter(),
+            execution_context=capture_current_context(),
+        )
 
         # init workflow run state
         node_config = NodeConfigDictAdapter.validate_python({"id": node_id, "data": node_data})
@@ -384,6 +411,12 @@ class WorkflowEntry:
                 )
             except NotImplementedError:
                 variable_mapping = {}
+            variable_mapping = inject_default_system_variable_mappings(
+                node_id=node_id,
+                node_type=node_type,
+                node_data=node_data,
+                variable_mapping=variable_mapping,
+            )
 
             cls.mapping_user_inputs_to_variable_pool(
                 variable_mapping=variable_mapping,
@@ -477,13 +510,21 @@ class WorkflowEntry:
                 continue
 
             if isinstance(input_value, dict) and "type" in input_value and "transfer_method" in input_value:
-                input_value = file_factory.build_from_mapping(mapping=input_value, tenant_id=tenant_id)
+                input_value = file_factory.build_from_mapping(
+                    mapping=input_value,
+                    tenant_id=tenant_id,
+                    access_controller=_file_access_controller,
+                )
             if (
                 isinstance(input_value, list)
                 and all(isinstance(item, dict) for item in input_value)
                 and all("type" in item and "transfer_method" in item for item in input_value)
             ):
-                input_value = file_factory.build_from_mappings(mappings=input_value, tenant_id=tenant_id)
+                input_value = file_factory.build_from_mappings(
+                    mappings=input_value,
+                    tenant_id=tenant_id,
+                    access_controller=_file_access_controller,
+                )
 
             # append variable and value to variable pool
             if variable_node_id != ENVIRONMENT_VARIABLE_NODE_ID:

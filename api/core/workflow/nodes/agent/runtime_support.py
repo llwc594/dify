@@ -14,13 +14,12 @@ from core.agent.plugin_entities import AgentStrategyParameter
 from core.memory.token_buffer_memory import TokenBufferMemory
 from core.model_manager import ModelInstance, ModelManager
 from core.plugin.entities.request import InvokeCredentials
-from core.provider_manager import ProviderManager
+from core.plugin.impl.model_runtime_factory import create_plugin_provider_manager
 from core.tools.entities.tool_entities import ToolIdentity, ToolParameter, ToolProviderType
 from core.tools.tool_manager import ToolManager
-from dify_graph.enums import SystemVariableKey
+from core.workflow.system_variables import SystemVariableKey, get_system_text
 from dify_graph.model_runtime.entities.model_entities import AIModelEntity, ModelType
 from dify_graph.runtime import VariablePool
-from dify_graph.variables.segments import StringSegment
 from extensions.ext_database import db
 from models.model import Conversation
 
@@ -38,6 +37,7 @@ class AgentRuntimeSupport:
         node_data: AgentNodeData,
         strategy: ResolvedAgentStrategy,
         tenant_id: str,
+        user_id: str,
         app_id: str,
         invoke_from: Any,
         for_log: bool = False,
@@ -174,7 +174,11 @@ class AgentRuntimeSupport:
                     value = tool_value
                 if parameter.type == AgentStrategyParameter.AgentStrategyParameterType.MODEL_SELECTOR:
                     value = cast(dict[str, Any], value)
-                    model_instance, model_schema = self.fetch_model(tenant_id=tenant_id, value=value)
+                    model_instance, model_schema = self.fetch_model(
+                        tenant_id=tenant_id,
+                        user_id=user_id,
+                        value=value,
+                    )
                     history_prompt_messages = []
                     if node_data.memory:
                         memory = self.fetch_memory(
@@ -219,10 +223,9 @@ class AgentRuntimeSupport:
         app_id: str,
         model_instance: ModelInstance,
     ) -> TokenBufferMemory | None:
-        conversation_id_variable = variable_pool.get(["sys", SystemVariableKey.CONVERSATION_ID])
-        if not isinstance(conversation_id_variable, StringSegment):
+        conversation_id = get_system_text(variable_pool, SystemVariableKey.CONVERSATION_ID)
+        if conversation_id is None:
             return None
-        conversation_id = conversation_id_variable.value
 
         with Session(db.engine, expire_on_commit=False) as session:
             stmt = select(Conversation).where(Conversation.app_id == app_id, Conversation.id == conversation_id)
@@ -232,8 +235,14 @@ class AgentRuntimeSupport:
 
         return TokenBufferMemory(conversation=conversation, model_instance=model_instance)
 
-    def fetch_model(self, *, tenant_id: str, value: dict[str, Any]) -> tuple[ModelInstance, AIModelEntity | None]:
-        provider_manager = ProviderManager()
+    def fetch_model(
+        self,
+        *,
+        tenant_id: str,
+        user_id: str,
+        value: dict[str, Any],
+    ) -> tuple[ModelInstance, AIModelEntity | None]:
+        provider_manager = create_plugin_provider_manager(tenant_id=tenant_id, user_id=user_id)
         provider_model_bundle = provider_manager.get_provider_model_bundle(
             tenant_id=tenant_id,
             provider=value.get("provider", ""),
@@ -246,7 +255,7 @@ class AgentRuntimeSupport:
         )
         provider_name = provider_model_bundle.configuration.provider.provider
         model_type_instance = provider_model_bundle.model_type_instance
-        model_instance = ModelManager().get_model_instance(
+        model_instance = ModelManager.for_tenant(tenant_id=tenant_id, user_id=user_id).get_model_instance(
             tenant_id=tenant_id,
             provider=provider_name,
             model_type=ModelType(value.get("model_type", "")),
